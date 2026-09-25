@@ -92,12 +92,19 @@ export async function fetchProducts(
 
   if (limit) query = query.limit(limit);
 
-  if (categorySlug) {
-    if (categorySlug === "new-in") {
-      query = query.eq("is_new", true);
-    } else if (categorySlug !== "shop") {
-      query = query.eq("categories.slug", categorySlug);
-    }
+  if (categorySlug && categorySlug !== "shop" && categorySlug !== "new-in") {
+    // Resolve the category by slug, then filter by its id — reliable across
+    // PostgREST nested-filter naming regardless of the relation alias.
+    const { data: cat } = await supabase
+      .from("categories")
+      .select("id")
+      .eq("slug", categorySlug)
+      .maybeSingle();
+
+    if (!cat) return [];
+    query = query.eq("category_id", cat.id);
+  } else if (categorySlug === "new-in") {
+    query = query.eq("is_new", true);
   }
 
   const { data, error } = await query;
