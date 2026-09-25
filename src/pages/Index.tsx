@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { usePageMeta } from "@/lib/usePageMeta";
 import { RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
@@ -16,9 +16,10 @@ const trust = [
 ];
 
 const Index = () => {
-  useEffect(() => {
-    document.title = `${BRAND.name} — Trending products, hand-picked`;
-  }, []);
+  usePageMeta({
+    title: `${BRAND.name} — Trending products, hand-picked`,
+    description: "Botify hunts the internet for viral products. Hand-picked winners, quality-checked, shipped to your door.",
+  });
 
   const { data: trending, isLoading } = useQuery({
     queryKey: ["home-trending"],

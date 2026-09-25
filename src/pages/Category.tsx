@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { usePageMeta } from "@/lib/usePageMeta";
 import { useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import Header from "../components/header/Header";
@@ -43,6 +44,7 @@ const Category = () => {
   });
 
   const title = dept?.label ?? (categorySlug === "fashion" ? "Fashion" : category ? category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) : "All Products");
+  usePageMeta({ description: "Shop the latest viral finds, hand-picked and quality-checked by Botify." });
 
   const chip = (val: string, active: boolean, onClick: () => void) => (
     <button key={val} onClick={onClick} className={`px-3 h-8 text-xs font-bold uppercase tracking-widest border ${active ? "border-primary text-primary" : "border-border hover:border-foreground"}`}>
