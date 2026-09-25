@@ -1,5 +1,5 @@
 // Server-only Shopify Admin API helper (uses SHOPIFY_ACCESS_TOKEN secret).
-export const SHOP_DOMAIN = "remix-of-jewelry-store-website-template-lq9p3-qgbdrzew.myshopify.com";
+export const SHOP_DOMAIN = "shopbotify.myshopify.com";
 const ADMIN_URL = `https://${SHOP_DOMAIN}/admin/api/2025-07/graphql.json`;
 
 // deno-lint-ignore no-explicit-any

@@ -5,9 +5,9 @@ import { createResponsesCall } from "../_shared/responses.ts";
 const GATEWAY_URL = "https://ai.gateway.lovable.dev/v1";
 const MODEL = "openai/gpt-6-astra";
 const SHOP_URL =
-  "https://remix-of-jewelry-store-website-template-lq9p3-qgbdrzew.myshopify.com/api/2025-07/graphql.json";
+  "https://shopbotify.myshopify.com/api/2025-07/graphql.json";
 // Public Storefront token (read-only, safe to embed)
-const STOREFRONT_TOKEN = "7189327dff95188a8c487e751419399f";
+const STOREFRONT_TOKEN = "atkn_329303b21ba58f4523b102a5b5f624c745072ad29c12e22df46c752441f9ebfc";
 
 const BodySchema = z.object({ query: z.string().trim().min(3).max(500) });
 
