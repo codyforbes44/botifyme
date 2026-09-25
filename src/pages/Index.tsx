@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { RotateCcw, ShieldCheck, Sparkles, Truck } from "lucide-react";
+import { RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 import ProductCard from "@/components/product/ProductCard";
@@ -10,10 +10,9 @@ import { BRAND } from "@/lib/brand";
 import { DEPARTMENTS } from "@/lib/departments";
 
 const trust = [
-  { icon: Truck, title: "Fast shipping", text: `Free over ${BRAND.freeShippingThreshold}` },
-  { icon: RotateCcw, title: "30-day returns", text: "No questions asked" },
-  { icon: ShieldCheck, title: "Secure checkout", text: "Powered by Shopify" },
-  { icon: Sparkles, title: "Tested picks", text: "Only what actually works" },
+  { icon: ShieldCheck, title: "Secure checkout by Shopify", text: "" },
+  { icon: Sparkles, title: "Hand-picked & quality-checked", text: "" },
+  { icon: RotateCcw, title: "New finds added regularly", text: "" },
 ];
 
 const Index = () => {
@@ -46,22 +45,22 @@ const Index = () => {
           <div className="relative z-10 text-center">
             <div className="inline-flex items-center gap-2 px-4 py-1 mb-6 border border-primary text-primary text-xs font-bold tracking-[0.2em] uppercase rounded-full">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-              Viral finds + BeWicked fashion now live
+              VIRAL FINDS, CURATED
             </div>
             <h1 className="text-6xl md:text-9xl font-bold tracking-tighter leading-none mb-8">
-              TRENDING GEAR
+              What's trending.
               <br />
-              <span className="text-hype italic pr-4">& BOLD FASHION</span>
+              <span className="text-hype italic pr-4">Hand-picked.</span>
             </h1>
             <p className="max-w-xl mx-auto text-lg text-muted-foreground mb-10 font-light leading-relaxed">
-              Hand-picked viral products and BeWicked fashion — from swimwear to intimates to jewelry. Tested by us. Zero filler.
+              Botify spots the products blowing up online, stocks the winners, and ships them to you — no endless scrolling, no sketchy sellers.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/category/trending-now" className="px-10 py-4 bg-primary text-primary-foreground font-bold uppercase tracking-widest hover:bg-foreground transition-all hover:-translate-y-1">
-                Shop the drop
+              <Link to="/category/shop" className="px-10 py-4 bg-primary text-primary-foreground font-bold uppercase tracking-widest hover:bg-foreground transition-all hover:-translate-y-1">
+                Shop trending now
               </Link>
-              <Link to="/category/fashion" className="px-10 py-4 border border-highlight/40 text-highlight font-bold uppercase tracking-widest hover:bg-highlight/10 transition-all">
-                Shop fashion
+              <Link to="/about/our-story" className="px-10 py-4 border border-highlight/40 text-highlight font-bold uppercase tracking-widest hover:bg-highlight/10 transition-all">
+                How it works
               </Link>
               <Link to="/find" className="px-10 py-4 border border-foreground/20 font-bold uppercase tracking-widest hover:bg-foreground/10 transition-all">
                 Find it with AI
@@ -72,14 +71,11 @@ const Index = () => {
 
         {/* Trust strip */}
         <section aria-label="Why shop with us" className="border-y border-border">
-          <ul className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4">
-            {trust.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex items-center gap-4 px-6 py-6 border-border [&:not(:last-child)]:lg:border-r">
+          <ul className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3">
+            {trust.map(({ icon: Icon, title }) => (
+              <li key={title} className="flex items-center gap-4 px-6 py-6 border-border [&:not(:last-child)]:sm:border-r">
                 <Icon size={22} className="text-primary shrink-0" />
-                <div>
-                  <p className="text-sm font-bold uppercase tracking-widest">{title}</p>
-                  <p className="text-xs text-muted-foreground">{text}</p>
-                </div>
+                <p className="text-sm font-bold uppercase tracking-widest">{title}</p>
               </li>
             ))}
           </ul>
