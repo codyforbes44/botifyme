@@ -25,6 +25,43 @@ const ProductDetail = () => {
     enabled: !!productId,
   });
 
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <main className="pt-6 px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
+            <div className="aspect-square bg-muted/20 animate-pulse" />
+            <div className="lg:pl-12 mt-8 lg:mt-0 space-y-4">
+              <div className="h-4 w-24 bg-muted/20 animate-pulse" />
+              <div className="h-8 w-48 bg-muted/20 animate-pulse" />
+              <div className="h-6 w-24 bg-muted/20 animate-pulse" />
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (!product) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <main className="pt-6 px-6">
+          <p className="text-sm font-light text-muted-foreground">
+            This product could not be found.
+          </p>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+    queryKey: ["product", productId],
+    queryFn: () => fetchProductById(productId as string),
+    enabled: !!productId,
+  });
+
   const categorySlug = product?.category?.slug ?? "shop";
   const categoryName = product?.category?.name ?? "";
 
