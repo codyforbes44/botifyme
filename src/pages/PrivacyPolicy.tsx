@@ -1,138 +1,62 @@
-import { useEffect } from "react";
-import Header from "../components/header/Header";
-import Footer from "../components/footer/Footer";
+import PolicyPage, { CONTACT_EMAIL } from "@/components/PolicyPage";
 
-const PrivacyPolicy = () => {
-  useEffect(() => {
-    document.title = "Privacy Policy - VIRALDROP";
-  }, []);
-
-  return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      
-      <main className="pt-6">
-        <div className="max-w-4xl mx-auto px-6 py-12">
-          <header className="mb-12 text-center">
-            <h1 className="text-4xl font-light text-foreground mb-4">Privacy Policy</h1>
-            <p className="text-muted-foreground">Last updated: January 15, 2024</p>
-          </header>
-
-          <div className="prose prose-lg max-w-none space-y-8">
-            <section>
-              <h2 className="text-2xl font-light text-foreground mb-4">Introduction</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                At VIRALDROP ("we," "our," or "us"), we respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, make a purchase, or interact with our services.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-light text-foreground mb-4">Information We Collect</h2>
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-xl font-light text-foreground mb-2">Personal Information</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    We may collect personal information that you provide directly to us, including:
-                  </p>
-                  <ul className="list-disc list-inside text-muted-foreground mt-2 space-y-1">
-                    <li>Name, email address, and contact information</li>
-                    <li>Billing and shipping addresses</li>
-                    <li>Payment information (processed securely through third-party providers)</li>
-                    <li>Account preferences and communication settings</li>
-                  </ul>
-                </div>
-                
-                <div>
-                  <h3 className="text-xl font-light text-foreground mb-2">Usage Information</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    We automatically collect certain information about your device and usage patterns, including IP address, browser type, pages visited, and interaction data to improve our services and user experience.
-                  </p>
-                </div>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-light text-foreground mb-4">How We Use Your Information</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                We use the information we collect for various purposes, including:
-              </p>
-              <ul className="list-disc list-inside text-muted-foreground space-y-1">
-                <li>Processing and fulfilling your orders</li>
-                <li>Providing customer support and responding to inquiries</li>
-                <li>Sending promotional communications (with your consent)</li>
-                <li>Improving our website functionality and user experience</li>
-                <li>Preventing fraud and ensuring security</li>
-                <li>Complying with legal obligations</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-light text-foreground mb-4">Information Sharing and Disclosure</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                We do not sell, trade, or rent your personal information to third parties. We may share your information only in the following circumstances:
-              </p>
-              <ul className="list-disc list-inside text-muted-foreground space-y-1">
-                <li>With service providers who assist us in operating our business</li>
-                <li>When required by law or to protect our rights</li>
-                <li>In connection with a business transaction (merger, acquisition, etc.)</li>
-                <li>With your explicit consent</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-light text-foreground mb-4">Data Security</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the internet or electronic storage is 100% secure.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-light text-foreground mb-4">Your Rights and Choices</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                Depending on your location, you may have certain rights regarding your personal information:
-              </p>
-              <ul className="list-disc list-inside text-muted-foreground space-y-1">
-                <li>Access to your personal information</li>
-                <li>Correction of inaccurate or incomplete information</li>
-                <li>Deletion of your personal information</li>
-                <li>Objection to or restriction of processing</li>
-                <li>Data portability</li>
-                <li>Withdrawal of consent (where applicable)</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-light text-foreground mb-4">Cookies and Tracking</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                We use cookies and similar tracking technologies to enhance your browsing experience, analyze website traffic, and personalize content. You can control cookie settings through your browser preferences, though this may affect website functionality.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-light text-foreground mb-4">Changes to This Policy</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                We may update this Privacy Policy from time to time. We will notify you of any significant changes by posting the new policy on our website and updating the "Last updated" date above.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-light text-foreground mb-4">Contact Us</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                If you have any questions about this Privacy Policy or our privacy practices, please contact us at:
-              </p>
-              <div className="mt-4 text-muted-foreground">
-                <p>Email: privacy@lineajewelry.com</p>
-                <p>Phone: +1 (212) 555-0123</p>
-                <p>Address: 123 Madison Avenue, New York, NY 10016</p>
-              </div>
-            </section>
-          </div>
-        </div>
-      </main>
-      
-      <Footer />
-    </div>
-  );
-};
+const PrivacyPolicy = () => (
+  <PolicyPage
+    title="Privacy Policy"
+    sections={[
+      {
+        heading: "What we collect",
+        body: (
+          <>
+            <p>When you shop with us we collect the information needed to run your order: your name, email address, shipping and billing addresses, and what you bought. Payment details are processed securely by our payment provider — we never see or store your full card number.</p>
+            <p>We also collect basic usage data (pages visited, device and browser type) to understand how the store is used and to improve it.</p>
+          </>
+        ),
+      },
+      {
+        heading: "How we use it",
+        body: (
+          <ul className="list-disc list-inside space-y-1">
+            <li>Processing and delivering your orders</li>
+            <li>Answering your questions and providing support</li>
+            <li>Sending order updates and, if you sign up, our newsletter</li>
+            <li>Preventing fraud and keeping the store secure</li>
+            <li>Meeting legal and tax obligations</li>
+          </ul>
+        ),
+      },
+      {
+        heading: "Who we share it with",
+        body: (
+          <p>We never sell your personal information. We share it only with the services that run the store — our ecommerce platform, payment processor, and shipping carriers — and only as much as they need to do their job. We may also disclose information when required by law.</p>
+        ),
+      },
+      {
+        heading: "Cookies",
+        body: (
+          <p>We use cookies to keep your cart working, remember your preferences, and measure site traffic. You can disable cookies in your browser, but parts of the store (like the cart) may stop working.</p>
+        ),
+      },
+      {
+        heading: "Your rights",
+        body: (
+          <p>You can ask us at any time to see, correct, or delete the personal information we hold about you, or to unsubscribe from marketing emails. Email us at <a className="underline text-foreground" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we'll take care of it.</p>
+        ),
+      },
+      {
+        heading: "Data retention & security",
+        body: (
+          <p>We keep order records as long as required for accounting and legal purposes, and we use industry-standard security measures to protect your data. No internet service is 100% secure, but we work to protect your information.</p>
+        ),
+      },
+      {
+        heading: "Changes & contact",
+        body: (
+          <p>If we change this policy we'll post the update here with a new date. Questions about your privacy? Email <a className="underline text-foreground" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+        ),
+      },
+    ]}
+  />
+);
 
 export default PrivacyPolicy;

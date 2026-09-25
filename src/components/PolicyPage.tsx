@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from "react";
 import Header from "./header/Header";
 import Footer from "./footer/Footer";
 
-export const CONTACT_EMAIL = "hello@lineajewelry.com";
+export const CONTACT_EMAIL = "hello@botify.me";
 
 interface Props {
   title: string;
