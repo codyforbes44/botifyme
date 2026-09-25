@@ -15,3 +15,6 @@
 - All product fetching goes through `src/lib/products.ts` (`fetchProducts`, `fetchProductById`, `fetchProductBySlug`, `formatPrice`, `resolveImage`).
 - Categories are resolved by slug to an id before filtering products (avoids PostgREST nested-filter alias issues).
 - Lists are loaded with `@tanstack/react-query`; sort state lives in the Category page and is passed to `FilterSortBar` and `ProductGrid`.
+
+- Product catalog, cart and checkout come from Shopify Storefront API (src/lib/shopify.ts, src/lib/products.ts, src/stores/cartStore.ts); old DB product tables are unused. Why: Shopify Payments/apps plan.
+- Listing template fields read from Shopify metafields custom.hook/benefits/specs/in_box; category = productType; "Trending Now" = collection handle trending-now. Why: same skeleton every listing.
