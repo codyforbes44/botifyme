@@ -44,20 +44,24 @@ const Index = () => {
           <div className="absolute -top-24 -left-24 w-96 h-96 bg-primary/20 blur-[120px] rounded-full" />
           <div className="absolute top-1/2 -right-24 w-80 h-80 bg-highlight/20 blur-[120px] rounded-full" />
           <div className="relative z-10 text-center">
-            <div className="inline-block px-4 py-1 mb-6 border border-primary text-primary text-xs font-bold tracking-[0.2em] uppercase rounded-full">
-              Viral drop now live
+            <div className="inline-flex items-center gap-2 px-4 py-1 mb-6 border border-primary text-primary text-xs font-bold tracking-[0.2em] uppercase rounded-full">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+              Viral finds + BeWicked fashion now live
             </div>
             <h1 className="text-6xl md:text-9xl font-bold tracking-tighter leading-none mb-8">
-              GEAR FOR THE
+              TRENDING GEAR
               <br />
-              <span className="text-hype italic pr-4">NEXT GEN</span>
+              <span className="text-hype italic pr-4">& BOLD FASHION</span>
             </h1>
             <p className="max-w-xl mx-auto text-lg text-muted-foreground mb-10 font-light leading-relaxed">
-              Hand-picked tech and lifestyle finds going viral right now. Tested by us. Zero filler.
+              Hand-picked viral products and BeWicked fashion — from swimwear to intimates to jewelry. Tested by us. Zero filler.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/category/trending-now" className="px-10 py-4 bg-primary text-primary-foreground font-bold uppercase tracking-widest hover:bg-foreground transition-all hover:-translate-y-1">
                 Shop the drop
+              </Link>
+              <Link to="/category/fashion" className="px-10 py-4 border border-highlight/40 text-highlight font-bold uppercase tracking-widest hover:bg-highlight/10 transition-all">
+                Shop fashion
               </Link>
               <Link to="/find" className="px-10 py-4 border border-foreground/20 font-bold uppercase tracking-widest hover:bg-foreground/10 transition-all">
                 Find it with AI
