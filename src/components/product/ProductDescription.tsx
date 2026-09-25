@@ -18,7 +18,18 @@ const CustomStar = ({ filled, className }: { filled: boolean; className?: string
   </svg>
 );
 
-const ProductDescription = () => {
+interface ProductDescriptionProps {
+  product?: {
+    description?: string | null;
+    material?: string | null;
+    dimensions?: string | null;
+    weight?: string | null;
+    slug?: string;
+    name?: string;
+  } | null;
+}
+
+const ProductDescription = ({ product }: ProductDescriptionProps) => {
   const [isDescriptionOpen, setIsDescriptionOpen] = useState(false);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isCareOpen, setIsCareOpen] = useState(false);
