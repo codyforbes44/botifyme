@@ -45,22 +45,22 @@ const Index = () => {
           <div className="relative z-10 text-center">
             <div className="inline-flex items-center gap-2 px-4 py-1 mb-6 border border-primary text-primary text-xs font-bold tracking-[0.2em] uppercase rounded-full">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-              Viral finds + BeWicked fashion now live
+              VIRAL FINDS, CURATED
             </div>
             <h1 className="text-6xl md:text-9xl font-bold tracking-tighter leading-none mb-8">
-              TRENDING GEAR
+              What's trending.
               <br />
-              <span className="text-hype italic pr-4">& BOLD FASHION</span>
+              <span className="text-hype italic pr-4">Hand-picked.</span>
             </h1>
             <p className="max-w-xl mx-auto text-lg text-muted-foreground mb-10 font-light leading-relaxed">
-              Hand-picked viral products and BeWicked fashion — from swimwear to intimates to jewelry. Tested by us. Zero filler.
+              Botify spots the products blowing up online, stocks the winners, and ships them to you — no endless scrolling, no sketchy sellers.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/category/trending-now" className="px-10 py-4 bg-primary text-primary-foreground font-bold uppercase tracking-widest hover:bg-foreground transition-all hover:-translate-y-1">
-                Shop the drop
+              <Link to="/category/shop" className="px-10 py-4 bg-primary text-primary-foreground font-bold uppercase tracking-widest hover:bg-foreground transition-all hover:-translate-y-1">
+                Shop trending now
               </Link>
-              <Link to="/category/fashion" className="px-10 py-4 border border-highlight/40 text-highlight font-bold uppercase tracking-widest hover:bg-highlight/10 transition-all">
-                Shop fashion
+              <Link to="/about/our-story" className="px-10 py-4 border border-highlight/40 text-highlight font-bold uppercase tracking-widest hover:bg-highlight/10 transition-all">
+                How it works
               </Link>
               <Link to="/find" className="px-10 py-4 border border-foreground/20 font-bold uppercase tracking-widest hover:bg-foreground/10 transition-all">
                 Find it with AI
