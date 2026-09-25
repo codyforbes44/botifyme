@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { Loader2 } from "lucide-react";
@@ -36,15 +37,26 @@ const PickCard = ({ pick }: { pick: Pick }) => {
 };
 
 const Finder = () => {
-  const [query, setQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const initialQ = searchParams.get("q") ?? "";
+  const [query, setQuery] = useState(initialQ);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [summary, setSummary] = useState<string | null>(null);
   const [picks, setPicks] = useState<Pick[]>([]);
+  const autoRan = useRef(false);
 
   useEffect(() => {
     document.title = "Find it with AI - VIRALDROP";
   }, []);
+
+  useEffect(() => {
+    if (initialQ.trim().length >= 3 && !autoRan.current) {
+      autoRan.current = true;
+      submit();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialQ]);
 
   const submit = async () => {
     if (query.trim().length < 3 || loading) return;
