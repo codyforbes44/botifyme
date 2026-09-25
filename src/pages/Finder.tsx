@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { Loader2 } from "lucide-react";
@@ -36,15 +37,26 @@ const PickCard = ({ pick }: { pick: Pick }) => {
 };
 
 const Finder = () => {
-  const [query, setQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const initialQ = searchParams.get("q") ?? "";
+  const [query, setQuery] = useState(initialQ);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [summary, setSummary] = useState<string | null>(null);
   const [picks, setPicks] = useState<Pick[]>([]);
+  const autoRan = useRef(false);
 
   useEffect(() => {
-    document.title = "Find your piece - Linea Jewelry";
+    document.title = "Find it with AI - VIRALDROP";
   }, []);
+
+  useEffect(() => {
+    if (initialQ.trim().length >= 3 && !autoRan.current) {
+      autoRan.current = true;
+      submit();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialQ]);
 
   const submit = async () => {
     if (query.trim().length < 3 || loading) return;
@@ -76,7 +88,7 @@ const Finder = () => {
       <main className="pt-6 px-6">
         <div className="max-w-2xl mb-10">
           <p className="text-sm font-light text-muted-foreground mb-2">AI-powered stylist</p>
-          <h1 className="text-3xl md:text-4xl font-light text-foreground mb-4">Find your piece</h1>
+          <h1 className="text-3xl md:text-4xl font-light text-foreground mb-4">Find it with AI</h1>
           <p className="text-sm font-light text-muted-foreground mb-6">
             Describe what you're looking for — the occasion, style, metal, or who it's for — and we'll suggest pieces from our collection.
           </p>

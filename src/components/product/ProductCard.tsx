@@ -4,11 +4,14 @@ import { formatPrice, type Product } from "@/lib/products";
 const ProductCard = ({ product }: { product: Product }) => {
   const primary = product.images[0]?.url;
   const secondary = product.images[1]?.url ?? primary;
+  const onSale =
+    product.compareAtPrice && Number(product.compareAtPrice.amount) > Number(product.price.amount);
+  const badge = onSale ? "Sale" : product.is_new ? "New" : product.tags?.includes("viral") ? "Viral" : null;
 
   return (
-    <Link to={`/product/${product.handle}`} className="group block">
-      <div className="aspect-square mb-3 overflow-hidden bg-muted/10 relative">
-        {primary && (
+    <Link to={`/product/${product.handle}`} className="group block bg-background p-6 md:p-8 hover:bg-surface-raised/50 transition-colors h-full">
+      <div className="aspect-square bg-surface-raised mb-6 md:mb-8 relative overflow-hidden">
+        {primary ? (
           <>
             <img
               src={primary}
@@ -19,27 +22,37 @@ const ProductCard = ({ product }: { product: Product }) => {
             <img
               src={secondary}
               alt=""
+              aria-hidden
               loading="lazy"
               className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 opacity-0 group-hover:opacity-100"
             />
           </>
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-muted-foreground/30 text-4xl italic font-display font-bold">IMAGE</div>
         )}
-        {product.is_new && (
-          <span className="absolute top-2 left-2 px-2 py-1 text-xs font-medium text-foreground">NEW</span>
+        {badge && (
+          <span
+            className={`absolute top-4 left-4 px-3 py-1 text-[10px] font-black uppercase tracking-widest z-10 ${
+              badge === "Sale" ? "bg-foreground text-background" : badge === "New" ? "bg-highlight text-highlight-foreground" : "bg-primary text-primary-foreground"
+            }`}
+          >
+            {badge}
+          </span>
         )}
+        <div className="absolute bottom-0 left-0 w-full h-1 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
       </div>
-      <div className="space-y-1">
-        <p className="text-sm font-light text-muted-foreground">{product.productType}</p>
-        <div className="flex justify-between items-start gap-2">
-          <h3 className="text-sm font-medium text-foreground">{product.name}</h3>
-          <div className="text-right whitespace-nowrap">
-            {product.compareAtPrice && (
-              <p className="text-xs font-light text-muted-foreground line-through">
-                {formatPrice(product.compareAtPrice)}
-              </p>
-            )}
-            <p className="text-sm font-light text-foreground">{formatPrice(product.price)}</p>
-          </div>
+      <div className="flex justify-between items-start gap-4">
+        <div className="min-w-0">
+          <h3 className="text-lg md:text-xl font-bold tracking-tight mb-1 group-hover:text-primary transition-colors">{product.name}</h3>
+          {product.productType && (
+            <p className="text-muted-foreground text-xs uppercase tracking-widest">{product.productType}</p>
+          )}
+        </div>
+        <div className="text-right whitespace-nowrap">
+          <p className="text-xl font-light">{formatPrice(product.price)}</p>
+          {onSale && (
+            <p className="text-xs text-muted-foreground line-through">{formatPrice(product.compareAtPrice!)}</p>
+          )}
         </div>
       </div>
     </Link>

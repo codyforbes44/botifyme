@@ -1,92 +1,68 @@
-const Footer = () => {
-  return (
-    <footer className="w-full bg-white text-black pt-8 pb-2 px-6 border-t border-[#e5e5e5] mt-48">
-      <div className="">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-8">
-          {/* Brand - Left side */}
-          <div>
-            <img 
-              src="/Linea_Jewelry_Inc-2.svg" 
-              alt="Linea Jewelry Inc." 
-              className="mb-4 h-6 w-auto"
-            />
-            <p className="text-sm font-light text-black/70 leading-relaxed max-w-md mb-6">
-              Minimalist jewelry crafted for the modern individual
-            </p>
-            
-            {/* Contact Information */}
-            <div className="space-y-2 text-sm font-light text-black/70">
-              <div>
-                <p className="font-normal text-black mb-1">Visit Us</p>
-                <p>123 Madison Avenue</p>
-                <p>New York, NY 10016</p>
-              </div>
-              <div>
-                <p className="font-normal text-black mb-1 mt-3">Contact</p>
-                <p>+1 (212) 555-0123</p>
-                <p>hello@lineajewelry.com</p>
-              </div>
-            </div>
-          </div>
+import { Link } from "react-router-dom";
+import Logo from "@/components/Logo";
+import NewsletterForm from "@/components/NewsletterForm";
+import { BRAND } from "@/lib/brand";
 
-          {/* Link lists - Right side */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Shop */}
-            <div>
-              <h4 className="text-sm font-normal mb-4">Shop</h4>
-              <ul className="space-y-2">
-                <li><a href="/find" className="text-sm font-light text-black/70 hover:text-black transition-colors">Find your piece</a></li>
-                <li><a href="/category/trending-now" className="text-sm font-light text-black/70 hover:text-black transition-colors">Trending Now</a></li>
-                <li><a href="/category/new-in" className="text-sm font-light text-black/70 hover:text-black transition-colors">New In</a></li>
-                <li><a href="/category/shop" className="text-sm font-light text-black/70 hover:text-black transition-colors">Shop All</a></li>
-              </ul>
-            </div>
+const shopLinks = [
+  { label: "Trending Now", to: "/category/trending-now" },
+  { label: "New Arrivals", to: "/category/new-in" },
+  { label: "Shop All", to: "/category/shop" },
+  { label: "Find with AI", to: "/find" },
+];
+const supportLinks = [
+  { label: "Shipping Policy", to: "/shipping-policy" },
+  { label: "Returns & Refunds", to: "/refund-policy" },
+  { label: "Contact Us", to: "/contact" },
+];
 
-            {/* Support */}
-            <div>
-              <h4 className="text-sm font-normal mb-4">Support</h4>
-              <ul className="space-y-2">
-                <li><a href="/refund-policy" className="text-sm font-light text-black/70 hover:text-black transition-colors">Refunds</a></li>
-                <li><a href="/shipping-policy" className="text-sm font-light text-black/70 hover:text-black transition-colors">Shipping</a></li>
-                <li><a href="/about/size-guide" className="text-sm font-light text-black/70 hover:text-black transition-colors">Size Guide</a></li>
-                <li><a href="/contact" className="text-sm font-light text-black/70 hover:text-black transition-colors">Contact</a></li>
-              </ul>
-            </div>
-
-            {/* Connect */}
-            <div>
-              <h4 className="text-sm font-normal mb-4">Connect</h4>
-              <ul className="space-y-2">
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Instagram</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Pinterest</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Newsletter</a></li>
-              </ul>
-            </div>
-          </div>
+const Footer = () => (
+  <footer className="border-t border-border px-6 py-20 bg-surface mt-24">
+    <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div className="md:col-span-2">
+        <Logo className="text-3xl" />
+        <p className="text-muted-foreground max-w-sm mt-6 mb-8 font-light">{BRAND.tagline}</p>
+        <div className="flex gap-6">
+          {["Instagram", "TikTok", "YouTube"].map((s) => (
+            <a key={s} href="#" className="text-muted-foreground hover:text-foreground transition-colors uppercase text-xs font-bold tracking-widest">
+              {s}
+            </a>
+          ))}
         </div>
       </div>
-
-      {/* Bottom section - edge to edge separator */}
-      <div className="border-t border-[#e5e5e5] -mx-6 px-6 pt-2">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm font-light text-black mb-1 md:mb-0">
-            © 2024 Linea. All rights reserved. Template made by{" "}
-            <a href="https://www.liljeros.co" target="_blank" rel="noopener noreferrer" className="hover:text-black/70 transition-colors underline">
-              Rickard Liljeros
-            </a>
-          </p>
-          <div className="flex space-x-6">
-            <a href="/privacy-policy" className="text-sm font-light text-black hover:text-black/70 transition-colors">
-              Privacy Policy
-            </a>
-            <a href="/terms-of-service" className="text-sm font-light text-black hover:text-black/70 transition-colors">
-              Terms of Service
-            </a>
-          </div>
+      <div className="grid grid-cols-2 gap-8 md:col-span-1">
+        <div>
+          <h5 className="font-bold uppercase tracking-widest text-xs mb-6">Shop</h5>
+          <ul className="space-y-4 text-muted-foreground text-sm">
+            {shopLinks.map((l) => (
+              <li key={l.to}><Link to={l.to} className="hover:text-primary transition-colors">{l.label}</Link></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h5 className="font-bold uppercase tracking-widest text-xs mb-6">Support</h5>
+          <ul className="space-y-4 text-muted-foreground text-sm">
+            {supportLinks.map((l) => (
+              <li key={l.to}><Link to={l.to} className="hover:text-primary transition-colors">{l.label}</Link></li>
+            ))}
+          </ul>
         </div>
       </div>
-    </footer>
-  );
-};
+      <div>
+        <h5 className="font-bold uppercase tracking-widest text-xs mb-6">Newsletter</h5>
+        <p className="text-muted-foreground text-sm mb-4">First dibs on new drops. No spam.</p>
+        <NewsletterForm />
+      </div>
+    </div>
+    <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+      <p className="text-[10px] text-muted-foreground uppercase tracking-widest">
+        © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
+      </p>
+      <div className="flex gap-8 text-[10px] text-muted-foreground uppercase tracking-widest">
+        <Link to="/privacy-policy" className="hover:text-foreground">Privacy</Link>
+        <Link to="/terms-of-service" className="hover:text-foreground">Terms</Link>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

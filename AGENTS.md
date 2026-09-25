@@ -19,3 +19,4 @@
 - Product catalog, cart and checkout come from Shopify Storefront API (src/lib/shopify.ts, src/lib/products.ts, src/stores/cartStore.ts); old DB product tables are unused. Why: Shopify Payments/apps plan.
 - Listing template fields read from Shopify metafields custom.hook/benefits/specs/in_box; category = productType; "Trending Now" = collection handle trending-now. Why: same skeleton every listing.
 - AI product finder: /find page calls edge function recommend-products, which loads the Shopify catalog server-side and asks openai/gpt-6-astra (Responses API) for up to 4 valid handles. Why: keeps AI key server-side and prevents made-up products.
+- Brand identity lives in src/lib/brand.ts and the dark lime/cyan theme tokens in src/index.css; components use tokens only. Why: one place to rename/retheme the store.
