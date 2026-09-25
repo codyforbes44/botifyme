@@ -33,7 +33,7 @@ const Index = () => {
       <Header />
       <main>
         {/* Hero */}
-        <section className="relative min-h-[80vh] flex flex-col items-center justify-center overflow-hidden px-6 py-24">
+        <section className="relative min-h-[min(80vh,760px)] flex flex-col items-center justify-center overflow-hidden px-6 py-24">
           <div className="absolute inset-0 bg-gradient-to-b from-highlight/10 via-transparent to-transparent opacity-50" />
           <div className="absolute -top-24 -left-24 w-96 h-96 bg-primary/20 blur-[120px] rounded-full" />
           <div className="absolute top-1/2 -right-24 w-80 h-80 bg-highlight/20 blur-[120px] rounded-full" />
@@ -44,7 +44,7 @@ const Index = () => {
             <h1 className="text-6xl md:text-9xl font-bold tracking-tighter leading-none mb-8">
               GEAR FOR THE
               <br />
-              <span className="text-hype italic pr-2">NEXT GEN</span>
+              <span className="text-hype italic pr-4">NEXT GEN</span>
             </h1>
             <p className="max-w-xl mx-auto text-lg text-muted-foreground mb-10 font-light leading-relaxed">
               Hand-picked tech and lifestyle finds going viral right now. Tested by us. Zero filler.
