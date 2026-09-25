@@ -33,7 +33,7 @@ const ProductDetail = () => {
 
   useEffect(() => {
     if (!product) return;
-    document.title = product.seo.title || `${product.name} | Botify`;
+    document.title = product.seo.title || `${product.name} | BOTIFY`;
     setMeta("description", product.seo.description || product.description.slice(0, 155));
   }, [product]);
 

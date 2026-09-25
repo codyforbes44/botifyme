@@ -12,7 +12,7 @@ interface Props {
 
 const PolicyPage = ({ title, updated = "September 25, 2026", sections }: Props) => {
   useEffect(() => {
-    document.title = `${title} - Botify`;
+    document.title = `${title} - BOTIFY`;
   }, [title]);
 
   return (
