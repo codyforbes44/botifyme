@@ -118,7 +118,7 @@ const AdminListings = () => {
                   <span className="ml-4 text-sm text-muted-foreground">SKU {v?.sku ?? "—"} · stock {v?.inventoryQuantity ?? 0}</span>
                 </p>
               </div>
-              <div className="prose prose-invert prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: d.descriptionHtml }} />
+              <div className="text-sm space-y-2 [&_ul]:list-disc [&_ul]:pl-5 [&_h3]:font-bold" dangerouslySetInnerHTML={{ __html: d.descriptionHtml }} />
               <ul className="flex flex-wrap gap-2 text-xs">
                 {c.map((x) => (
                   <li key={x.label} className={`border px-2 py-1 ${x.ok ? "border-primary text-primary" : "border-destructive text-destructive"}`}>
