@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
-import { ChevronDown, Menu, Search, Sparkles, X } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
+import { ChevronDown, Menu, X } from "lucide-react";
 import ShoppingBag from "./ShoppingBag";
 import Logo from "@/components/Logo";
 import { useCartStore } from "@/stores/cartStore";
@@ -14,20 +14,9 @@ const navItems = [
 ];
 
 const Navigation = () => {
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isShoppingBagOpen, setIsShoppingBagOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const navigate = useNavigate();
   const totalItems = useCartStore((s) => s.items.reduce((sum, i) => sum + i.quantity, 0));
-
-  const submitSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = query.trim();
-    if (!q) return;
-    setIsSearchOpen(false);
-    navigate(`/find?q=${encodeURIComponent(q)}`);
-  };
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `text-sm font-medium tracking-widest uppercase transition-colors hover:text-primary ${isActive ? "text-primary" : ""}`;
