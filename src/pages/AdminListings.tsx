@@ -86,7 +86,7 @@ const AdminListings = () => {
     <main className="min-h-screen bg-background">
       <header className="border-b border-border px-6 py-4 flex items-center justify-between">
         <Logo />
-        <Button variant="outline" size="sm" onClick={() => supabase.auth.signOut().then(() => nav("/auth"))}>Sign out</Button>
+        <div className="flex gap-2"><Button variant="ghost" size="sm" onClick={() => nav("/admin/products")}>All products</Button><Button variant="outline" size="sm" onClick={() => supabase.auth.signOut().then(() => nav("/auth"))}>Sign out</Button></div>
       </header>
       <section className="max-w-5xl mx-auto px-6 py-10 space-y-6">
         <div>
