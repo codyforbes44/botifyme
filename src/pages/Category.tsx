@@ -8,8 +8,9 @@ import CategoryHeader from "../components/category/CategoryHeader";
 import FilterSortBar from "../components/category/FilterSortBar";
 import ProductCard from "../components/product/ProductCard";
 import AgeGate from "@/components/AgeGate";
-import { fetchProducts, type SortOption } from "@/lib/products";
-import { getDepartment } from "@/lib/departments";
+import { fetchProducts, TRENDING_HANDLE, type SortOption } from "@/lib/products";
+import NotFound from "./NotFound";
+import { getDepartment, DEPARTMENTS } from "@/lib/departments";
 import fashionHero from "@/assets/fashion-hero.jpg";
 
 const optionValues = (products: Awaited<ReturnType<typeof fetchProducts>>, name: string) => {
@@ -18,7 +19,7 @@ const optionValues = (products: Awaited<ReturnType<typeof fetchProducts>>, name:
   return [...set];
 };
 
-const Category = () => {
+const CategoryView = () => {
   const { category } = useParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
@@ -111,6 +112,14 @@ const Category = () => {
   );
 
   return dept?.adult ? <AgeGate>{content}</AgeGate> : content;
+};
+
+const KNOWN = new Set(["shop", "new-in", TRENDING_HANDLE, "fashion", ...DEPARTMENTS.map((d) => d.slug)]);
+
+const Category = () => {
+  const { category } = useParams();
+  if (!KNOWN.has((category ?? "").toLowerCase())) return <NotFound />;
+  return <CategoryView />;
 };
 
 export default Category;
