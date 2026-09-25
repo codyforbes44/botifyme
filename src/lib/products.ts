@@ -1,4 +1,5 @@
 import { storefrontApiRequest } from "./shopify";
+import { FASHION_TYPES, getDepartment } from "./departments";
 
 export interface Money {
   amount: string;
@@ -146,7 +147,10 @@ export async function fetchProducts(opts: FetchProductsOptions = {}): Promise<Pr
   }
 
   let query: string | null = null;
+  const dept = getDepartment(categorySlug);
   if (categorySlug === "new-in") query = "tag:new";
+  else if (categorySlug === "fashion") query = FASHION_TYPES.map((t) => `product_type:"${t}"`).join(" OR ");
+  else if (dept) query = `product_type:"${dept.productType}"`;
   else if (categorySlug && categorySlug !== "shop") query = `product_type:${categorySlug}`;
 
   const { sortKey, reverse } = sortArgs(sort);
