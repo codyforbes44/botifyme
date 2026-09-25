@@ -1,0 +1,2 @@
+- [x] Listing loop (waiting: intake password, admin email)
+- [ ] BOTIFY share image
