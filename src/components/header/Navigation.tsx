@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { Menu, Search, Sparkles, X } from "lucide-react";
+import { ChevronDown, Menu, Search, Sparkles, X } from "lucide-react";
 import ShoppingBag from "./ShoppingBag";
 import Logo from "@/components/Logo";
 import { useCartStore } from "@/stores/cartStore";
 import { BRAND } from "@/lib/brand";
+import { DEPARTMENTS } from "@/lib/departments";
 
 const navItems = [
   { name: "New Arrivals", href: "/category/new-in" },
@@ -51,12 +52,27 @@ const Navigation = () => {
           <Logo />
         </div>
 
-        <div className="hidden md:flex gap-8">
+        <div className="hidden md:flex gap-8 items-center">
           {navItems.map((item) => (
             <NavLink key={item.href} to={item.href} className={linkClass}>
               {item.name}
             </NavLink>
           ))}
+          <div className="relative group">
+            <NavLink to="/category/fashion" className={linkClass}>
+              <span className="inline-flex items-center gap-1">Fashion <ChevronDown size={14} /></span>
+            </NavLink>
+            <div className="absolute left-1/2 -translate-x-1/2 top-full pt-4 hidden group-hover:block group-focus-within:block z-50">
+              <div className="bg-surface border border-border p-4 grid grid-cols-2 gap-2 w-[520px]">
+                {DEPARTMENTS.map((d) => (
+                  <Link key={d.slug} to={`/category/${d.slug}`} className="flex items-center gap-3 p-2 hover:bg-secondary">
+                    <img src={d.image} alt="" loading="lazy" className="w-10 h-12 object-cover" />
+                    <span className="text-sm font-bold uppercase tracking-wider">{d.label}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
           <NavLink to="/find" className={linkClass}>
             <span className="inline-flex items-center gap-1.5">
               <Sparkles size={14} className="text-primary" /> Find with AI
@@ -115,6 +131,18 @@ const Navigation = () => {
                 {item.name}
               </Link>
             ))}
+            <details className="group">
+              <summary className="font-display text-2xl font-bold tracking-tighter uppercase cursor-pointer list-none flex items-center gap-2">
+                Fashion <ChevronDown size={20} className="group-open:rotate-180 transition-transform" />
+              </summary>
+              <div className="pl-4 pt-3 space-y-3">
+                {DEPARTMENTS.map((d) => (
+                  <Link key={d.slug} to={`/category/${d.slug}`} onClick={() => setIsMobileMenuOpen(false)} className="block text-base uppercase tracking-wider hover:text-primary">
+                    {d.label}
+                  </Link>
+                ))}
+              </div>
+            </details>
           </div>
         )}
       </nav>

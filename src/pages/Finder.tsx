@@ -17,9 +17,9 @@ interface Pick {
 }
 
 const EXAMPLES = [
-  "Delicate gold earrings for everyday wear",
-  "A bold statement bracelet for a wedding",
-  "A minimalist gift for my sister under $200",
+  "A black swimsuit and cover-up for a beach trip",
+  "A viral gadget gift for a gamer under $40",
+  "A fun costume for a festival weekend",
 ];
 
 const PickCard = ({ pick }: { pick: Pick }) => {
