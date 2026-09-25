@@ -43,7 +43,7 @@ const Finder = () => {
   const [picks, setPicks] = useState<Pick[]>([]);
 
   useEffect(() => {
-    document.title = "Find your piece - Linea Jewelry";
+    document.title = "Find it with AI - VIRALDROP";
   }, []);
 
   const submit = async () => {
@@ -76,7 +76,7 @@ const Finder = () => {
       <main className="pt-6 px-6">
         <div className="max-w-2xl mb-10">
           <p className="text-sm font-light text-muted-foreground mb-2">AI-powered stylist</p>
-          <h1 className="text-3xl md:text-4xl font-light text-foreground mb-4">Find your piece</h1>
+          <h1 className="text-3xl md:text-4xl font-light text-foreground mb-4">Find it with AI</h1>
           <p className="text-sm font-light text-muted-foreground mb-6">
             Describe what you're looking for — the occasion, style, metal, or who it's for — and we'll suggest pieces from our collection.
           </p>
