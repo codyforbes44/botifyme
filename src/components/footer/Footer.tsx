@@ -7,7 +7,6 @@ const shopLinks = [
   { label: "Trending Now", to: "/category/trending-now" },
   { label: "New Arrivals", to: "/category/new-in" },
   { label: "Shop All", to: "/category/shop" },
-  { label: "Find with AI", to: "/find" },
 ];
 const supportLinks = [
   { label: "Shipping Policy", to: "/shipping-policy" },
