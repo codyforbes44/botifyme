@@ -35,11 +35,9 @@ const Footer = () => {
             <div>
               <h4 className="text-sm font-normal mb-4">Shop</h4>
               <ul className="space-y-2">
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">New In</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Rings</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Earrings</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Bracelets</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Necklaces</a></li>
+                <li><a href="/category/trending-now" className="text-sm font-light text-black/70 hover:text-black transition-colors">Trending Now</a></li>
+                <li><a href="/category/new-in" className="text-sm font-light text-black/70 hover:text-black transition-colors">New In</a></li>
+                <li><a href="/category/shop" className="text-sm font-light text-black/70 hover:text-black transition-colors">Shop All</a></li>
               </ul>
             </div>
 
@@ -47,11 +45,10 @@ const Footer = () => {
             <div>
               <h4 className="text-sm font-normal mb-4">Support</h4>
               <ul className="space-y-2">
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Size Guide</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Care Instructions</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Returns</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Shipping</a></li>
-                <li><a href="#" className="text-sm font-light text-black/70 hover:text-black transition-colors">Contact</a></li>
+                <li><a href="/refund-policy" className="text-sm font-light text-black/70 hover:text-black transition-colors">Refunds</a></li>
+                <li><a href="/shipping-policy" className="text-sm font-light text-black/70 hover:text-black transition-colors">Shipping</a></li>
+                <li><a href="/about/size-guide" className="text-sm font-light text-black/70 hover:text-black transition-colors">Size Guide</a></li>
+                <li><a href="/contact" className="text-sm font-light text-black/70 hover:text-black transition-colors">Contact</a></li>
               </ul>
             </div>
 

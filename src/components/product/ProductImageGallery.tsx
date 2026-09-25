@@ -1,125 +1,73 @@
 import { useState, useRef } from "react";
 import ImageZoom from "./ImageZoom";
-import { resolveImage, type Product } from "@/lib/products";
+import type { Product } from "@/lib/products";
 
-interface ProductImageGalleryProps {
-  product: Product;
-}
-
-const ProductImageGallery = ({ product }: ProductImageGalleryProps) => {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+// Expected order per listing checklist: hero, lifestyle, scale reference, detail close-up.
+const ProductImageGallery = ({ product }: { product: Product }) => {
+  const [current, setCurrent] = useState(0);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
-  const [zoomInitialIndex, setZoomInitialIndex] = useState(0);
-  const touchStartX = useRef<number | null>(null);
-  const touchEndX = useRef<number | null>(null);
+  const [zoomIndex, setZoomIndex] = useState(0);
+  const startX = useRef<number | null>(null);
+  const endX = useRef<number | null>(null);
 
-  const primary = resolveImage(product.image_url);
-  const lifestyle = resolveImage(product.lifestyle_image_url, product.image_url);
+  const images = product.images.map((i) => i.url);
+  if (images.length === 0) {
+    return <div className="w-full aspect-square bg-muted/20" />;
+  }
 
-  // Build a small gallery: primary, lifestyle, then alternate pairs for richness.
-  const productImages = Array.from(
-    new Set([primary, lifestyle, primary, lifestyle, primary]),
-  );
-
-  const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % productImages.length);
-  };
-
-  const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + productImages.length) % productImages.length);
-  };
-
-  const handleImageClick = (index: number) => {
-    setZoomInitialIndex(index);
+  const open = (i: number) => {
+    setZoomIndex(i);
     setIsZoomOpen(true);
   };
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    touchEndX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = () => {
-    if (!touchStartX.current || !touchEndX.current) return;
-
-    const difference = touchStartX.current - touchEndX.current;
-    const minSwipeDistance = 50;
-
-    if (Math.abs(difference) > minSwipeDistance) {
-      if (difference > 0) {
-        nextImage();
-      } else {
-        prevImage();
-      }
+  const onTouchEnd = () => {
+    if (startX.current == null || endX.current == null) return;
+    const d = startX.current - endX.current;
+    if (Math.abs(d) > 50) {
+      setCurrent((p) => (d > 0 ? (p + 1) % images.length : (p - 1 + images.length) % images.length));
     }
-
-    touchStartX.current = null;
-    touchEndX.current = null;
+    startX.current = endX.current = null;
   };
 
   return (
     <div className="w-full">
-      {/* Desktop: Vertical scrolling gallery (1024px and above) */}
-      <div className="hidden lg:block">
-        <div className="space-y-4">
-          {productImages.map((image, index) => (
-            <div
-              key={index}
-              className="w-full aspect-square overflow-hidden cursor-pointer group"
-              onClick={() => handleImageClick(index)}
-            >
-              <img
-                src={image}
-                alt={`Product view ${index + 1}`}
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Tablet/Mobile: Image slider (below 1024px) */}
-      <div className="lg:hidden">
-        <div className="relative">
-          <div
-            className="w-full aspect-square overflow-hidden cursor-pointer group touch-pan-y"
-            onClick={() => handleImageClick(currentImageIndex)}
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-          >
+      <div className="hidden lg:block space-y-4">
+        {images.map((src, i) => (
+          <div key={i} className="w-full aspect-square overflow-hidden cursor-pointer group" onClick={() => open(i)}>
             <img
-              src={productImages[currentImageIndex]}
-              alt={`Product view ${currentImageIndex + 1}`}
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 select-none"
+              src={src}
+              alt={product.images[i]?.altText ?? `${product.name} view ${i + 1}`}
+              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
           </div>
+        ))}
+      </div>
 
-          {/* Dots indicator */}
+      <div className="lg:hidden">
+        <div
+          className="w-full aspect-square overflow-hidden cursor-pointer touch-pan-y"
+          onClick={() => open(current)}
+          onTouchStart={(e) => (startX.current = e.touches[0].clientX)}
+          onTouchMove={(e) => (endX.current = e.touches[0].clientX)}
+          onTouchEnd={onTouchEnd}
+        >
+          <img src={images[current]} alt={`${product.name} view ${current + 1}`} className="w-full h-full object-cover select-none" />
+        </div>
+        {images.length > 1 && (
           <div className="flex justify-center mt-4 gap-2">
-            {productImages.map((_, index) => (
+            {images.map((_, i) => (
               <button
-                key={index}
-                onClick={() => setCurrentImageIndex(index)}
-                className={`w-2 h-2 rounded-full transition-colors ${
-                  index === currentImageIndex ? "bg-foreground" : "bg-muted"
-                }`}
+                key={i}
+                aria-label={`Image ${i + 1}`}
+                onClick={() => setCurrent(i)}
+                className={`w-2 h-2 rounded-full ${i === current ? "bg-foreground" : "bg-muted"}`}
               />
             ))}
           </div>
-        </div>
+        )}
       </div>
 
-      {/* Image Zoom Modal */}
-      <ImageZoom
-        images={productImages}
-        initialIndex={zoomInitialIndex}
-        isOpen={isZoomOpen}
-        onClose={() => setIsZoomOpen(false)}
-      />
+      <ImageZoom images={images} initialIndex={zoomIndex} isOpen={isZoomOpen} onClose={() => setIsZoomOpen(false)} />
     </div>
   );
 };

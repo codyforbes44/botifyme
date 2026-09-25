@@ -25,7 +25,13 @@ const Category = () => {
       <Header />
 
       <main className="pt-6">
-        <CategoryHeader category={category || "All Products"} />
+        <CategoryHeader
+          category={
+            category
+              ? category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
+              : "All Products"
+          }
+        />
 
         <FilterSortBar
           filtersOpen={filtersOpen}

@@ -1,144 +1,136 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
+  Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Minus, Plus } from "lucide-react";
+import { Loader2, Minus, Plus } from "lucide-react";
 import { formatPrice, type Product } from "@/lib/products";
+import { useCartStore } from "@/stores/cartStore";
 
-interface ProductInfoProps {
-  product: Product;
-}
-
-const ProductInfo = ({ product }: ProductInfoProps) => {
+const ProductInfo = ({ product }: { product: Product }) => {
   const [quantity, setQuantity] = useState(1);
+  const [variantId, setVariantId] = useState(product.variants[0]?.id);
+  const addItem = useCartStore((s) => s.addItem);
+  const isLoading = useCartStore((s) => s.isLoading);
 
-  const incrementQuantity = () => setQuantity((prev) => prev + 1);
-  const decrementQuantity = () => setQuantity((prev) => Math.max(1, prev - 1));
+  const variant = product.variants.find((v) => v.id === variantId) ?? product.variants[0];
+  const price = variant?.price ?? product.price;
+  const compare =
+    variant?.compareAtPrice && parseFloat(variant.compareAtPrice.amount) > parseFloat(price.amount)
+      ? variant.compareAtPrice
+      : null;
+  const hasVariants = product.variants.length > 1;
+  const available = variant?.availableForSale ?? false;
 
-  const categorySlug = product.category?.slug ?? "shop";
-  const categoryName = product.category?.name ?? "";
+  const categorySlug = product.productType ? product.productType.toLowerCase() : "shop";
+
+  const handleAdd = async () => {
+    if (!variant) return;
+    await addItem({
+      product: { id: product.id, handle: product.handle, name: product.name, productType: product.productType, images: product.images },
+      variantId: variant.id,
+      variantTitle: variant.title,
+      price: variant.price,
+      quantity,
+      selectedOptions: variant.selectedOptions,
+    });
+    toast.success(`${product.name} added to your bag`, { position: "top-center" });
+  };
 
   return (
     <div className="space-y-6">
-      {/* Breadcrumb - Show only on desktop */}
       <div className="hidden lg:block">
         <Breadcrumb>
           <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link to="/">Home</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
+            <BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink></BreadcrumbItem>
+            {product.productType && (
+              <>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild><Link to={`/category/${categorySlug}`}>{product.productType}</Link></BreadcrumbLink>
+                </BreadcrumbItem>
+              </>
+            )}
             <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link to={`/category/${categorySlug}`}>{categoryName}</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{product.name}</BreadcrumbPage>
-            </BreadcrumbItem>
+            <BreadcrumbItem><BreadcrumbPage>{product.name}</BreadcrumbPage></BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
       </div>
 
-      {/* Product title and price */}
-      <div className="space-y-2">
-        <div className="flex justify-between items-start">
-          <div>
-            <p className="text-sm font-light text-muted-foreground mb-1">
-              {categoryName}
-            </p>
-            <h1 className="text-2xl md:text-3xl font-light text-foreground">
-              {product.name}
-            </h1>
-          </div>
-          <div className="text-right">
-            <p className="text-xl font-light text-foreground">
-              {formatPrice(product.price, product.currency)}
-            </p>
-          </div>
+      <div className="flex justify-between items-start gap-4">
+        <div>
+          <p className="text-sm font-light text-muted-foreground mb-1">{product.productType}</p>
+          <h1 className="text-2xl md:text-3xl font-light text-foreground">{product.name}</h1>
+        </div>
+        <div className="text-right">
+          {compare && (
+            <p className="text-sm font-light text-muted-foreground line-through">{formatPrice(compare)}</p>
+          )}
+          <p className="text-xl font-light text-foreground">{formatPrice(price)}</p>
         </div>
       </div>
 
-      {/* Product details */}
-      <div className="space-y-4 py-4 border-b border-border">
-        {product.material && (
-          <div className="space-y-2">
-            <h3 className="text-sm font-light text-foreground">Material</h3>
-            <p className="text-sm font-light text-muted-foreground">
-              {product.material}
-            </p>
-          </div>
-        )}
+      {product.hook && (
+        <p className="text-base font-light text-foreground leading-relaxed">{product.hook}</p>
+      )}
 
-        {product.dimensions && (
-          <div className="space-y-2">
-            <h3 className="text-sm font-light text-foreground">Dimensions</h3>
-            <p className="text-sm font-light text-muted-foreground">
-              {product.dimensions}
-            </p>
-          </div>
-        )}
+      {product.benefits.length > 0 && (
+        <ul className="space-y-2 border-b border-border pb-6">
+          {product.benefits.slice(0, 3).map((b, i) => (
+            <li key={i} className="text-sm font-light text-muted-foreground">— {b}</li>
+          ))}
+        </ul>
+      )}
 
-        {product.weight && (
-          <div className="space-y-2">
-            <h3 className="text-sm font-light text-foreground">Weight</h3>
-            <p className="text-sm font-light text-muted-foreground">
-              {product.weight}
-            </p>
+      {hasVariants &&
+        product.options.map((opt) => (
+          <div key={opt.name} className="space-y-2">
+            <span className="text-sm font-light text-foreground">{opt.name}</span>
+            <div className="flex flex-wrap gap-2">
+              {opt.values.map((val) => {
+                const match = product.variants.find((v) =>
+                  v.selectedOptions.every((so) =>
+                    so.name === opt.name ? so.value === val : variant?.selectedOptions.find((x) => x.name === so.name)?.value === so.value,
+                  ),
+                );
+                const selected = variant?.selectedOptions.some((so) => so.name === opt.name && so.value === val);
+                return (
+                  <button
+                    key={val}
+                    disabled={!match}
+                    onClick={() => match && setVariantId(match.id)}
+                    className={`px-3 h-9 text-sm font-light border ${selected ? "border-foreground" : "border-border"} disabled:opacity-40`}
+                  >
+                    {val}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        )}
+        ))}
 
-        {product.editor_notes && (
-          <div className="space-y-2">
-            <h3 className="text-sm font-light text-foreground">
-              Editor's notes
-            </h3>
-            <p className="text-sm font-light text-muted-foreground italic">
-              {product.editor_notes}
-            </p>
-          </div>
-        )}
-      </div>
-
-      {/* Quantity and Add to Cart */}
       <div className="space-y-4">
         <div className="flex items-center gap-4">
           <span className="text-sm font-light text-foreground">Quantity</span>
           <div className="flex items-center border border-border">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={decrementQuantity}
-              className="h-10 w-10 p-0 hover:bg-transparent hover:opacity-50 rounded-none border-none"
-            >
+            <Button variant="ghost" size="sm" onClick={() => setQuantity((q) => Math.max(1, q - 1))} className="h-10 w-10 p-0 rounded-none" aria-label="Decrease">
               <Minus className="h-4 w-4" />
             </Button>
-            <span className="h-10 flex items-center px-4 text-sm font-light min-w-12 justify-center border-l border-r border-border">
-              {quantity}
-            </span>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={incrementQuantity}
-              className="h-10 w-10 p-0 hover:bg-transparent hover:opacity-50 rounded-none border-none"
-            >
+            <span className="h-10 flex items-center px-4 text-sm font-light min-w-12 justify-center border-x border-border">{quantity}</span>
+            <Button variant="ghost" size="sm" onClick={() => setQuantity((q) => q + 1)} className="h-10 w-10 p-0 rounded-none" aria-label="Increase">
               <Plus className="h-4 w-4" />
             </Button>
           </div>
         </div>
 
-        <Button className="w-full h-12 bg-foreground text-background hover:bg-foreground/90 font-light rounded-none">
-          Add to Bag
+        <Button
+          onClick={handleAdd}
+          disabled={!available || isLoading}
+          className="w-full h-12 font-light rounded-none"
+        >
+          {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : available ? "Add to Bag" : "Sold out"}
         </Button>
       </div>
     </div>
