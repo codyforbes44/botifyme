@@ -2,3 +2,9 @@ project_id = "wttjkpctcqlwmsxpvqoz"
 
 [functions.recommend-products]
 verify_jwt = false
+
+[functions.listing-intake]
+verify_jwt = false
+
+[functions.listing-admin]
+verify_jwt = false

@@ -19,6 +19,8 @@ import RefundPolicy from "./pages/RefundPolicy";
 import ShippingPolicy from "./pages/ShippingPolicy";
 import Contact from "./pages/Contact";
 import Finder from "./pages/Finder";
+import Auth from "./pages/Auth";
+import AdminListings from "./pages/AdminListings";
 import { useCartSync } from "./hooks/useCartSync";
 
 const queryClient = new QueryClient();
@@ -52,6 +54,8 @@ const App = () => (
           <Route path="/shipping-policy" element={<ShippingPolicy />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/find" element={<Finder />} />
+          <Route path="/auth" element={<Auth />} />
+          <Route path="/admin/listings" element={<AdminListings />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
