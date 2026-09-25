@@ -7,6 +7,7 @@ import Footer from "../components/footer/Footer";
 import ProductCard from "@/components/product/ProductCard";
 import { fetchProducts, TRENDING_HANDLE } from "@/lib/products";
 import { BRAND } from "@/lib/brand";
+import { DEPARTMENTS } from "@/lib/departments";
 
 const trust = [
   { icon: Truck, title: "Fast shipping", text: `Free over ${BRAND.freeShippingThreshold}` },
@@ -26,6 +27,11 @@ const Index = () => {
       const t = await fetchProducts({ categorySlug: TRENDING_HANDLE, limit: 6 });
       return t.length ? t : fetchProducts({ categorySlug: "shop", limit: 6 });
     },
+  });
+
+  const { data: fashion = [] } = useQuery({
+    queryKey: ["home-fashion"],
+    queryFn: () => fetchProducts({ categorySlug: "fashion", sort: "newest", limit: 4 }),
   });
 
   return (
@@ -106,6 +112,40 @@ const Index = () => {
             <div className="border border-border p-16 text-center">
               <p className="font-display text-2xl font-bold tracking-tighter mb-2">FIRST DROP LOADING…</p>
               <p className="text-muted-foreground">New products land soon. Join the list below to get first dibs.</p>
+            </div>
+          )}
+        </section>
+
+        {/* Shop Fashion */}
+        <section className="px-6 pb-24 max-w-7xl mx-auto">
+          <div className="flex items-end justify-between mb-12 gap-4">
+            <div>
+              <p className="text-xs font-bold tracking-[0.3em] uppercase text-highlight mb-2">New · Fashion</p>
+              <h2 className="text-4xl font-bold tracking-tighter">SHOP FASHION</h2>
+            </div>
+            <Link to="/category/fashion" className="text-sm font-bold border-b border-primary pb-1 hover:text-primary transition-colors whitespace-nowrap">
+              All fashion
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {DEPARTMENTS.map((d, i) => (
+              <Link key={d.slug} to={`/category/${d.slug}`} className={`group relative overflow-hidden border border-border aspect-[3/4] ${i === 0 ? "md:col-span-2 md:row-span-2 md:aspect-auto" : ""}`}>
+                <img src={d.image} alt={d.label} loading="lazy" width={768} height={1024} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
+                <div className="absolute bottom-0 p-4">
+                  <p className="font-display text-lg md:text-xl font-bold tracking-tighter uppercase group-hover:text-primary transition-colors">{d.label}</p>
+                  <p className="text-xs text-muted-foreground hidden md:block">{d.blurb}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {fashion.length > 0 && (
+            <div className="mt-16">
+              <h3 className="text-2xl font-bold tracking-tighter mb-8">NEW IN FASHION</h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 [&_.aspect-square]:aspect-[3/4]">
+                {fashion.map((p) => <ProductCard key={p.id} product={p} />)}
+              </div>
             </div>
           )}
         </section>

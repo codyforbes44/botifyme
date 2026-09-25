@@ -8,6 +8,7 @@ import {
 import { Loader2, Minus, Plus } from "lucide-react";
 import { formatPrice, type Product } from "@/lib/products";
 import { useCartStore } from "@/stores/cartStore";
+import { getDepartmentByType } from "@/lib/departments";
 
 const ProductInfo = ({ product }: { product: Product }) => {
   const [quantity, setQuantity] = useState(1);
@@ -24,7 +25,8 @@ const ProductInfo = ({ product }: { product: Product }) => {
   const hasVariants = product.variants.length > 1;
   const available = variant?.availableForSale ?? false;
 
-  const categorySlug = product.productType ? product.productType.toLowerCase() : "shop";
+  const dept = getDepartmentByType(product.productType);
+  const categorySlug = dept?.slug ?? (product.productType ? product.productType.toLowerCase() : "shop");
 
   const handleAdd = async () => {
     if (!variant) return;
@@ -87,7 +89,12 @@ const ProductInfo = ({ product }: { product: Product }) => {
       {hasVariants &&
         product.options.map((opt) => (
           <div key={opt.name} className="space-y-2">
-            <span className="text-sm font-light text-foreground">{opt.name}</span>
+            <div className="flex justify-between items-center">
+              <span className="text-sm font-light text-foreground">{opt.name}</span>
+              {dept?.sized && opt.name.toLowerCase() === "size" && (
+                <Link to="/about/size-guide" className="text-xs underline text-muted-foreground hover:text-primary">Size guide</Link>
+              )}
+            </div>
             <div className="flex flex-wrap gap-2">
               {opt.values.map((val) => {
                 const match = product.variants.find((v) =>
@@ -96,12 +103,14 @@ const ProductInfo = ({ product }: { product: Product }) => {
                   ),
                 );
                 const selected = variant?.selectedOptions.some((so) => so.name === opt.name && so.value === val);
+                const soldOut = match && !match.availableForSale;
                 return (
                   <button
                     key={val}
                     disabled={!match}
                     onClick={() => match && setVariantId(match.id)}
-                    className={`px-3 h-9 text-sm font-light border ${selected ? "border-foreground" : "border-border"} disabled:opacity-40`}
+                    title={soldOut ? "Sold out" : undefined}
+                    className={`px-3 h-9 text-sm font-light border ${selected ? "border-primary text-primary" : "border-border"} ${soldOut ? "line-through text-muted-foreground" : ""} disabled:opacity-40`}
                   >
                     {val}
                   </button>
@@ -121,9 +130,21 @@ const ProductInfo = ({ product }: { product: Product }) => {
             <span className="h-10 flex items-center px-4 text-sm font-light min-w-12 justify-center border-x border-border">{quantity}</span>
             <Button variant="ghost" size="sm" onClick={() => setQuantity((q) => q + 1)} className="h-10 w-10 p-0 rounded-none" aria-label="Increase">
               <Plus className="h-4 w-4" />
-            </Button>
-          </div>
-        </div>
+        </Button>
+      </div>
+
+      {dept && (() => {
+        const care = product.specs.filter((s) => /material|fabric|care|wash|cotton|polyester|nylon|spandex|metal|alloy/i.test(s));
+        return care.length > 0 ? (
+          <details className="border-t border-border pt-4">
+            <summary className="text-sm font-bold uppercase tracking-widest cursor-pointer">Material & care</summary>
+            <ul className="mt-3 space-y-1">
+              {care.map((c, i) => <li key={i} className="text-sm text-muted-foreground">— {c}</li>)}
+            </ul>
+          </details>
+        ) : null;
+      })()}
+    </div>
 
         <Button
           onClick={handleAdd}

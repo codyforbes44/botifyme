@@ -1,52 +1,114 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 import CategoryHeader from "../components/category/CategoryHeader";
 import FilterSortBar from "../components/category/FilterSortBar";
-import ProductGrid from "../components/category/ProductGrid";
+import ProductCard from "../components/product/ProductCard";
+import AgeGate from "@/components/AgeGate";
 import { fetchProducts, type SortOption } from "@/lib/products";
+import { getDepartment } from "@/lib/departments";
+import fashionHero from "@/assets/fashion-hero.jpg";
+
+const optionValues = (products: Awaited<ReturnType<typeof fetchProducts>>, name: string) => {
+  const set = new Set<string>();
+  products.forEach((p) => p.options.filter((o) => o.name.toLowerCase() === name).forEach((o) => o.values.forEach((v) => set.add(v))));
+  return [...set];
+};
 
 const Category = () => {
   const { category } = useParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
+  const [size, setSize] = useState<string | null>(null);
+  const [color, setColor] = useState<string | null>(null);
 
   const categorySlug = category?.toLowerCase();
+  const dept = getDepartment(categorySlug);
+  const isFashion = !!dept || categorySlug === "fashion";
 
-  const { data: products = [] } = useQuery({
+  const { data: products = [], isLoading } = useQuery({
     queryKey: ["products", categorySlug ?? "all", sortBy],
     queryFn: () => fetchProducts({ categorySlug, sort: sortBy }),
   });
 
-  return (
+  const sizes = useMemo(() => optionValues(products, "size"), [products]);
+  const colors = useMemo(() => optionValues(products, "color"), [products]);
+
+  const filtered = products.filter((p) => {
+    const has = (name: string, val: string | null) =>
+      !val || p.variants.some((v) => v.availableForSale && v.selectedOptions.some((o) => o.name.toLowerCase() === name && o.value === val));
+    return has("size", size) && has("color", color);
+  });
+
+  const title = dept?.label ?? (categorySlug === "fashion" ? "Fashion" : category ? category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) : "All Products");
+
+  const chip = (val: string, active: boolean, onClick: () => void) => (
+    <button key={val} onClick={onClick} className={`px-3 h-8 text-xs font-bold uppercase tracking-widest border ${active ? "border-primary text-primary" : "border-border hover:border-foreground"}`}>
+      {val}
+    </button>
+  );
+
+  const content = (
     <div className="min-h-screen bg-background">
       <Header />
+      <main className={isFashion ? "" : "pt-6"}>
+        {isFashion ? (
+          <section className="relative h-72 md:h-96 overflow-hidden border-b border-border">
+            <img src={dept?.image ?? fashionHero} alt="" className="absolute inset-0 w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+            <div className="relative h-full max-w-7xl mx-auto px-6 flex flex-col justify-end pb-10">
+              <p className="text-xs font-bold tracking-[0.3em] uppercase text-primary mb-2">BOTIFY Fashion</p>
+              <h1 className="font-display text-4xl md:text-6xl font-bold tracking-tighter uppercase">{title}</h1>
+              <p className="text-muted-foreground mt-2 max-w-lg">{dept?.blurb ?? "Swim, intimates, jewelry and more — curated drops."}</p>
+            </div>
+          </section>
+        ) : (
+          <CategoryHeader category={title} />
+        )}
 
-      <main className="pt-6">
-        <CategoryHeader
-          category={
-            category
-              ? category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
-              : "All Products"
-          }
-        />
+        <FilterSortBar filtersOpen={filtersOpen} setFiltersOpen={setFiltersOpen} itemCount={filtered.length} sortBy={sortBy} setSortBy={setSortBy} />
 
-        <FilterSortBar
-          filtersOpen={filtersOpen}
-          setFiltersOpen={setFiltersOpen}
-          itemCount={products.length}
-          sortBy={sortBy}
-          setSortBy={setSortBy}
-        />
+        {(sizes.length > 0 || colors.length > 0) && (
+          <div className="px-6 py-4 border-b border-border space-y-3">
+            {sizes.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs uppercase tracking-widest text-muted-foreground w-14">Size</span>
+                {sizes.map((s) => chip(s, size === s, () => setSize(size === s ? null : s)))}
+              </div>
+            )}
+            {colors.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs uppercase tracking-widest text-muted-foreground w-14">Color</span>
+                {colors.map((c) => chip(c, color === c, () => setColor(color === c ? null : c)))}
+              </div>
+            )}
+          </div>
+        )}
 
-        <ProductGrid categorySlug={categorySlug} sortBy={sortBy} />
+        <section className="px-6 py-10">
+          {isLoading ? (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+              {Array.from({ length: 4 }).map((_, i) => <div key={i} className={`${isFashion ? "aspect-[3/4]" : "aspect-square"} bg-surface-raised animate-pulse`} />)}
+            </div>
+          ) : filtered.length === 0 ? (
+            <div className="border border-border p-16 text-center">
+              <p className="font-display text-2xl font-bold tracking-tighter mb-2 uppercase">No products found</p>
+              <p className="text-muted-foreground">New drops land soon.</p>
+            </div>
+          ) : (
+            <div className={`grid grid-cols-2 lg:grid-cols-4 gap-6 ${isFashion ? "[&_.aspect-square]:aspect-[3/4]" : ""}`}>
+              {filtered.map((p) => <ProductCard key={p.id} product={p} />)}
+            </div>
+          )}
+        </section>
       </main>
-
       <Footer />
     </div>
   );
+
+  return dept?.adult ? <AgeGate>{content}</AgeGate> : content;
 };
 
 export default Category;
