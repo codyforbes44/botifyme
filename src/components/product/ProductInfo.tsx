@@ -8,6 +8,7 @@ import {
 import { Loader2, Minus, Plus } from "lucide-react";
 import { formatPrice, type Product } from "@/lib/products";
 import { useCartStore } from "@/stores/cartStore";
+import { getDepartmentByType } from "@/lib/departments";
 
 const ProductInfo = ({ product }: { product: Product }) => {
   const [quantity, setQuantity] = useState(1);
@@ -24,7 +25,8 @@ const ProductInfo = ({ product }: { product: Product }) => {
   const hasVariants = product.variants.length > 1;
   const available = variant?.availableForSale ?? false;
 
-  const categorySlug = product.productType ? product.productType.toLowerCase() : "shop";
+  const dept = getDepartmentByType(product.productType);
+  const categorySlug = dept?.slug ?? (product.productType ? product.productType.toLowerCase() : "shop");
 
   const handleAdd = async () => {
     if (!variant) return;
@@ -87,7 +89,12 @@ const ProductInfo = ({ product }: { product: Product }) => {
       {hasVariants &&
         product.options.map((opt) => (
           <div key={opt.name} className="space-y-2">
-            <span className="text-sm font-light text-foreground">{opt.name}</span>
+            <div className="flex justify-between items-center">
+              <span className="text-sm font-light text-foreground">{opt.name}</span>
+              {dept?.sized && opt.name.toLowerCase() === "size" && (
+                <Link to="/about/size-guide" className="text-xs underline text-muted-foreground hover:text-primary">Size guide</Link>
+              )}
+            </div>
             <div className="flex flex-wrap gap-2">
               {opt.values.map((val) => {
                 const match = product.variants.find((v) =>
@@ -96,12 +103,14 @@ const ProductInfo = ({ product }: { product: Product }) => {
                   ),
                 );
                 const selected = variant?.selectedOptions.some((so) => so.name === opt.name && so.value === val);
+                const soldOut = match && !match.availableForSale;
                 return (
                   <button
                     key={val}
                     disabled={!match}
                     onClick={() => match && setVariantId(match.id)}
-                    className={`px-3 h-9 text-sm font-light border ${selected ? "border-foreground" : "border-border"} disabled:opacity-40`}
+                    title={soldOut ? "Sold out" : undefined}
+                    className={`px-3 h-9 text-sm font-light border ${selected ? "border-primary text-primary" : "border-border"} ${soldOut ? "line-through text-muted-foreground" : ""} disabled:opacity-40`}
                   >
                     {val}
                   </button>
