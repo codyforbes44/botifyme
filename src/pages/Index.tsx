@@ -62,9 +62,6 @@ const Index = () => {
               <Link to="/about/our-story" className="px-10 py-4 border border-highlight/40 text-highlight font-bold uppercase tracking-widest hover:bg-highlight/10 transition-all">
                 How it works
               </Link>
-              <Link to="/find" className="px-10 py-4 border border-foreground/20 font-bold uppercase tracking-widest hover:bg-foreground/10 transition-all">
-                Find it with AI
-              </Link>
             </div>
           </div>
         </section>
@@ -150,22 +147,6 @@ const Index = () => {
           )}
         </section>
 
-        {/* AI finder promo */}
-        <section className="px-6 max-w-7xl mx-auto">
-          <div className="relative overflow-hidden border border-border bg-surface p-10 md:p-16 flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <div className="absolute -right-24 -top-24 w-80 h-80 bg-primary/10 blur-[100px] rounded-full" />
-            <div className="relative max-w-xl">
-              <p className="text-xs font-bold tracking-[0.3em] uppercase text-primary mb-3">New · AI finder</p>
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter mb-4">DON'T SCROLL. JUST ASK.</h2>
-              <p className="text-muted-foreground">
-                Tell us who it's for, your budget, or the vibe — our AI picks the best matches from the store in seconds.
-              </p>
-            </div>
-            <Link to="/find" className="relative px-10 py-4 bg-primary text-primary-foreground font-bold uppercase tracking-widest hover:bg-foreground transition-colors text-center">
-              Try it now
-            </Link>
-          </div>
-        </section>
       </main>
       <Footer />
     </div>
