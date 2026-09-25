@@ -10,10 +10,9 @@ import { BRAND } from "@/lib/brand";
 import { DEPARTMENTS } from "@/lib/departments";
 
 const trust = [
-  { icon: Truck, title: "Fast shipping", text: `Free over ${BRAND.freeShippingThreshold}` },
-  { icon: RotateCcw, title: "30-day returns", text: "No questions asked" },
-  { icon: ShieldCheck, title: "Secure checkout", text: "Powered by Shopify" },
-  { icon: Sparkles, title: "Tested picks", text: "Only what actually works" },
+  { icon: ShieldCheck, title: "Secure checkout by Shopify", text: "" },
+  { icon: Sparkles, title: "Hand-picked & quality-checked", text: "" },
+  { icon: RotateCcw, title: "New finds added regularly", text: "" },
 ];
 
 const Index = () => {
