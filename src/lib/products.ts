@@ -1,61 +1,127 @@
-import { supabase } from "@/integrations/supabase/client";
-import pantheonImage from "@/assets/pantheon.jpg";
-import eclipseImage from "@/assets/eclipse.jpg";
-import haloImage from "@/assets/halo.jpg";
-import obliqueImage from "@/assets/oblique.jpg";
-import lintelImage from "@/assets/lintel.jpg";
-import shadowlineImage from "@/assets/shadowline.jpg";
-import organicEarring from "@/assets/organic-earring.png";
-import linkBracelet from "@/assets/link-bracelet.png";
+import { storefrontApiRequest } from "./shopify";
 
-// Map stored image filenames to bundled asset imports so DB-driven products
-// can resolve to the same optimized images the storefront already ships.
-const imageMap: Record<string, string> = {
-  "pantheon.jpg": pantheonImage,
-  "eclipse.jpg": eclipseImage,
-  "halo.jpg": haloImage,
-  "oblique.jpg": obliqueImage,
-  "lintel.jpg": lintelImage,
-  "shadowline.jpg": shadowlineImage,
-  "organic-earring.png": organicEarring,
-  "link-bracelet.png": linkBracelet,
-};
-
-export function resolveImage(name?: string | null, fallback?: string): string {
-  if (name && imageMap[name]) return imageMap[name];
-  return fallback ?? pantheonImage;
+export interface Money {
+  amount: string;
+  currencyCode: string;
 }
 
-export interface ProductCategory {
+export interface ProductVariant {
   id: string;
-  name: string;
-  slug: string;
+  title: string;
+  sku: string | null;
+  price: Money;
+  compareAtPrice: Money | null;
+  availableForSale: boolean;
+  quantityAvailable: number | null;
+  selectedOptions: Array<{ name: string; value: string }>;
 }
 
 export interface Product {
   id: string;
+  handle: string;
   name: string;
-  slug: string;
-  price: number;
-  currency: string;
-  image_url: string | null;
-  lifestyle_image_url: string | null;
-  material: string | null;
-  dimensions: string | null;
-  weight: string | null;
-  editor_notes: string | null;
-  description: string | null;
+  description: string;
+  descriptionHtml: string;
+  productType: string;
+  tags: string[];
+  images: Array<{ url: string; altText: string | null }>;
+  price: Money;
+  compareAtPrice: Money | null;
+  variants: ProductVariant[];
+  options: Array<{ name: string; values: string[] }>;
+  seo: { title: string | null; description: string | null };
+  // Listing template fields (Shopify metafields, namespace "custom")
+  hook: string | null;
+  benefits: string[];
+  specs: string[];
+  inBox: string[];
   is_new: boolean;
-  sort_order: number;
-  category: ProductCategory | null;
 }
 
-export type SortOption =
-  | "featured"
-  | "price-low"
-  | "price-high"
-  | "newest"
-  | "name";
+export type SortOption = "featured" | "price-low" | "price-high" | "newest" | "name";
+
+const PRODUCT_FIELDS = `
+  id title handle description descriptionHtml productType tags
+  seo { title description }
+  priceRange { minVariantPrice { amount currencyCode } }
+  compareAtPriceRange { minVariantPrice { amount currencyCode } }
+  images(first: 10) { edges { node { url altText } } }
+  options { name values }
+  variants(first: 20) { edges { node {
+    id title sku availableForSale quantityAvailable
+    price { amount currencyCode }
+    compareAtPrice { amount currencyCode }
+    selectedOptions { name value }
+  } } }
+  metafields(identifiers: [
+    {namespace: "custom", key: "hook"},
+    {namespace: "custom", key: "benefits"},
+    {namespace: "custom", key: "specs"},
+    {namespace: "custom", key: "in_box"}
+  ]) { key value }
+`;
+
+function lines(v?: string | null): string[] {
+  if (!v) return [];
+  try {
+    const parsed = JSON.parse(v);
+    if (Array.isArray(parsed)) return parsed.map(String);
+  } catch {
+    /* plain text */
+  }
+  return v.split("\n").map((s) => s.trim()).filter(Boolean);
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function mapProduct(n: any): Product {
+  const meta: Record<string, string> = {};
+  (n.metafields ?? []).forEach((m: { key: string; value: string } | null) => {
+    if (m) meta[m.key] = m.value;
+  });
+  const variants: ProductVariant[] = n.variants.edges.map((e: { node: ProductVariant }) => e.node);
+  const first = variants[0];
+  const compare = first?.compareAtPrice ?? null;
+  const price = first?.price ?? n.priceRange.minVariantPrice;
+  return {
+    id: n.id,
+    handle: n.handle,
+    name: n.title,
+    description: n.description,
+    descriptionHtml: n.descriptionHtml,
+    productType: n.productType,
+    tags: n.tags ?? [],
+    images: n.images.edges.map((e: { node: { url: string; altText: string | null } }) => e.node),
+    price,
+    compareAtPrice:
+      compare && parseFloat(compare.amount) > parseFloat(price.amount) ? compare : null,
+    variants,
+    options: n.options,
+    seo: n.seo ?? { title: null, description: null },
+    hook: meta.hook ?? null,
+    benefits: lines(meta.benefits),
+    specs: lines(meta.specs),
+    inBox: lines(meta.in_box),
+    is_new: (n.tags ?? []).map((t: string) => t.toLowerCase()).includes("new"),
+  };
+}
+
+function sortArgs(sort?: SortOption) {
+  switch (sort) {
+    case "price-low": return { sortKey: "PRICE", reverse: false };
+    case "price-high": return { sortKey: "PRICE", reverse: true };
+    case "newest": return { sortKey: "CREATED_AT", reverse: true };
+    case "name": return { sortKey: "TITLE", reverse: false };
+    default: return { sortKey: "BEST_SELLING", reverse: false };
+  }
+}
+
+function collectionSortArgs(sort?: SortOption) {
+  if (!sort || sort === "featured") return { sortKey: "MANUAL", reverse: false };
+  if (sort === "newest") return { sortKey: "CREATED", reverse: true };
+  return sortArgs(sort);
+}
+
+export const TRENDING_HANDLE = "trending-now";
 
 interface FetchProductsOptions {
   categorySlug?: string;
@@ -63,88 +129,54 @@ interface FetchProductsOptions {
   limit?: number;
 }
 
-function orderBy(sort: SortOption | undefined) {
-  switch (sort) {
-    case "price-low":
-      return { column: "price", ascending: true } as const;
-    case "price-high":
-      return { column: "price", ascending: false } as const;
-    case "newest":
-      return { column: "created_at", ascending: false } as const;
-    case "name":
-      return { column: "name", ascending: true } as const;
-    default:
-      return { column: "sort_order", ascending: true } as const;
-  }
-}
+// Only published products are returned by the Storefront API, so drafts stay hidden.
+export async function fetchProducts(opts: FetchProductsOptions = {}): Promise<Product[]> {
+  const { categorySlug, sort, limit = 50 } = opts;
 
-export async function fetchProducts(
-  opts: FetchProductsOptions = {},
-): Promise<Product[]> {
-  const { categorySlug, sort, limit } = opts;
-  const { column, ascending } = orderBy(sort);
-
-  let query = supabase
-    .from("products")
-    .select("*, category:categories(id, name, slug)")
-    .order(column, { ascending })
-    .eq("status", "active");
-
-  if (limit) query = query.limit(limit);
-
-  if (categorySlug && categorySlug !== "shop" && categorySlug !== "new-in") {
-    // Resolve the category by slug, then filter by its id — reliable across
-    // PostgREST nested-filter naming regardless of the relation alias.
-    const { data: cat } = await supabase
-      .from("categories")
-      .select("id")
-      .eq("slug", categorySlug)
-      .maybeSingle();
-
-    if (!cat) return [];
-    query = query.eq("category_id", cat.id);
-  } else if (categorySlug === "new-in") {
-    query = query.eq("is_new", true);
+  if (categorySlug === TRENDING_HANDLE) {
+    const { sortKey, reverse } = collectionSortArgs(sort);
+    const data = await storefrontApiRequest(
+      `query($handle: String!, $first: Int!, $sortKey: ProductCollectionSortKeys, $reverse: Boolean) {
+        collection(handle: $handle) { products(first: $first, sortKey: $sortKey, reverse: $reverse) { edges { node { ${PRODUCT_FIELDS} } } } }
+      }`,
+      { handle: TRENDING_HANDLE, first: limit, sortKey, reverse },
+    );
+    const edges = data?.data?.collection?.products?.edges ?? [];
+    return edges.map((e: { node: unknown }) => mapProduct(e.node));
   }
 
-  const { data, error } = await query;
-  if (error) throw error;
+  let query: string | null = null;
+  if (categorySlug === "new-in") query = "tag:new";
+  else if (categorySlug && categorySlug !== "shop") query = `product_type:${categorySlug}`;
 
-  return (data ?? []) as unknown as Product[];
+  const { sortKey, reverse } = sortArgs(sort);
+  const data = await storefrontApiRequest(
+    `query($first: Int!, $query: String, $sortKey: ProductSortKeys, $reverse: Boolean) {
+      products(first: $first, query: $query, sortKey: $sortKey, reverse: $reverse) { edges { node { ${PRODUCT_FIELDS} } } }
+    }`,
+    { first: limit, query, sortKey, reverse },
+  );
+  const edges = data?.data?.products?.edges ?? [];
+  return edges.map((e: { node: unknown }) => mapProduct(e.node));
 }
 
-export async function fetchProductById(id: string): Promise<Product | null> {
-  const { data, error } = await supabase
-    .from("products")
-    .select("*, category:categories(id, name, slug)")
-    .eq("id", id)
-    .maybeSingle();
-
-  if (error) throw error;
-  return (data as unknown as Product) ?? null;
+export async function fetchProductByHandle(handle: string): Promise<Product | null> {
+  const data = await storefrontApiRequest(
+    `query($handle: String!) { product(handle: $handle) { ${PRODUCT_FIELDS} } }`,
+    { handle },
+  );
+  const p = data?.data?.product;
+  return p ? mapProduct(p) : null;
 }
 
-export async function fetchProductBySlug(
-  slug: string,
-): Promise<Product | null> {
-  const { data, error } = await supabase
-    .from("products")
-    .select("*, category:categories(id, name, slug)")
-    .eq("slug", slug)
-    .maybeSingle();
-
-  if (error) throw error;
-  return (data as unknown as Product) ?? null;
-}
-
-export function formatPrice(price: number, currency = "EUR"): string {
+export function formatPrice(money: Money | { amount: string | number; currencyCode: string }): string {
+  const amount = typeof money.amount === "string" ? parseFloat(money.amount) : money.amount;
   try {
-    return new Intl.NumberFormat("en-EU", {
+    return new Intl.NumberFormat("en-US", {
       style: "currency",
-      currency,
-      maximumFractionDigits: 0,
-    }).format(price);
+      currency: money.currencyCode,
+    }).format(amount);
   } catch {
-    return `€${price.toLocaleString("en-EU")}`;
+    return `${money.currencyCode} ${amount.toFixed(2)}`;
   }
 }
