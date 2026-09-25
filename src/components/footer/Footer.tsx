@@ -35,6 +35,7 @@ const Footer = () => {
             <div>
               <h4 className="text-sm font-normal mb-4">Shop</h4>
               <ul className="space-y-2">
+                <li><a href="/find" className="text-sm font-light text-black/70 hover:text-black transition-colors">Find your piece</a></li>
                 <li><a href="/category/trending-now" className="text-sm font-light text-black/70 hover:text-black transition-colors">Trending Now</a></li>
                 <li><a href="/category/new-in" className="text-sm font-light text-black/70 hover:text-black transition-colors">New In</a></li>
                 <li><a href="/category/shop" className="text-sm font-light text-black/70 hover:text-black transition-colors">Shop All</a></li>

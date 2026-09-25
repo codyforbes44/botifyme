@@ -46,6 +46,7 @@ const Navigation = () => {
       href: "/category/shop",
       submenuItems: [
         "Trending Now",
+        "Find Your Piece",
         "Rings",
         "Necklaces", 
         "Earrings",
