@@ -9,6 +9,8 @@ const shopLinks = [
   { label: "Shop All", to: "/category/shop" },
 ];
 const supportLinks = [
+  { label: "About", to: "/about" },
+  { label: "FAQ", to: "/faq" },
   { label: "Shipping Policy", to: "/shipping-policy" },
   { label: "Returns & Refunds", to: "/refund-policy" },
   { label: "Contact Us", to: "/contact" },

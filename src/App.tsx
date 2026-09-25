@@ -8,11 +8,8 @@ import Index from "./pages/Index";
 import Category from "./pages/Category";
 import ProductDetail from "./pages/ProductDetail";
 import NotFound from "./pages/NotFound";
-import OurStory from "./pages/about/OurStory";
-import Sustainability from "./pages/about/Sustainability";
-import SizeGuide from "./pages/about/SizeGuide";
-import CustomerCare from "./pages/about/CustomerCare";
-import StoreLocator from "./pages/about/StoreLocator";
+import About from "./pages/About";
+import Faq from "./pages/Faq";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import RefundPolicy from "./pages/RefundPolicy";
@@ -44,11 +41,8 @@ const App = () => (
           <Route path="/category/:category" element={<Category />} />
           <Route path="/product/:handle" element={<ProductDetail />} />
           <Route path="/checkout" element={<Navigate to="/category/shop" replace />} />
-          <Route path="/about/our-story" element={<OurStory />} />
-          <Route path="/about/sustainability" element={<Sustainability />} />
-          <Route path="/about/size-guide" element={<SizeGuide />} />
-          <Route path="/about/customer-care" element={<CustomerCare />} />
-          <Route path="/about/store-locator" element={<StoreLocator />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/faq" element={<Faq />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/refund-policy" element={<RefundPolicy />} />
