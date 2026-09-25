@@ -130,9 +130,21 @@ const ProductInfo = ({ product }: { product: Product }) => {
             <span className="h-10 flex items-center px-4 text-sm font-light min-w-12 justify-center border-x border-border">{quantity}</span>
             <Button variant="ghost" size="sm" onClick={() => setQuantity((q) => q + 1)} className="h-10 w-10 p-0 rounded-none" aria-label="Increase">
               <Plus className="h-4 w-4" />
-            </Button>
-          </div>
-        </div>
+        </Button>
+      </div>
+
+      {dept && (() => {
+        const care = product.specs.filter((s) => /material|fabric|care|wash|cotton|polyester|nylon|spandex|metal|alloy/i.test(s));
+        return care.length > 0 ? (
+          <details className="border-t border-border pt-4">
+            <summary className="text-sm font-bold uppercase tracking-widest cursor-pointer">Material & care</summary>
+            <ul className="mt-3 space-y-1">
+              {care.map((c, i) => <li key={i} className="text-sm text-muted-foreground">— {c}</li>)}
+            </ul>
+          </details>
+        ) : null;
+      })()}
+    </div>
 
         <Button
           onClick={handleAdd}
