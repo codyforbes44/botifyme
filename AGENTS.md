@@ -1,0 +1,17 @@
+# Project Notes
+
+## Backend
+- This project uses Lovable Cloud (Supabase) for database, auth, storage, and edge functions.
+- Supabase client: `import { supabase } from "@/integrations/supabase/client"`. Never edit auto-gen client/types.
+
+## Database schema (public)
+- `categories` (id, name, slug, sort_order) — public read for anon+authenticated.
+- `products` (id, name, slug, category_id, price, currency, image_url, lifestyle_image_url, material, dimensions, weight, editor_notes, description, is_new, status, sort_order) — public read of `status='active'` rows; writes via service_role/admin only.
+- `user_roles` + `public.has_role(user_id, role)` security-definer function for admin checks.
+- `profiles`, `favorites`, `cart_items`, `orders`, `order_items` — user-scoped, RLS keyed on `auth.uid()`.
+- Product images are stored as filenames in `image_url`/`lifestyle_image_url` and resolved to bundled assets via `src/lib/products.ts` `resolveImage()`.
+
+## Data access
+- All product fetching goes through `src/lib/products.ts` (`fetchProducts`, `fetchProductById`, `fetchProductBySlug`, `formatPrice`, `resolveImage`).
+- Categories are resolved by slug to an id before filtering products (avoids PostgREST nested-filter alias issues).
+- Lists are loaded with `@tanstack/react-query`; sort state lives in the Category page and is passed to `FilterSortBar` and `ProductGrid`.

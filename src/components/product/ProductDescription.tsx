@@ -18,7 +18,18 @@ const CustomStar = ({ filled, className }: { filled: boolean; className?: string
   </svg>
 );
 
-const ProductDescription = () => {
+interface ProductDescriptionProps {
+  product?: {
+    description?: string | null;
+    material?: string | null;
+    dimensions?: string | null;
+    weight?: string | null;
+    slug?: string;
+    name?: string;
+  } | null;
+}
+
+const ProductDescription = ({ product }: ProductDescriptionProps) => {
   const [isDescriptionOpen, setIsDescriptionOpen] = useState(false);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isCareOpen, setIsCareOpen] = useState(false);
@@ -43,13 +54,12 @@ const ProductDescription = () => {
         {isDescriptionOpen && (
           <div className="pb-6 space-y-4">
             <p className="text-sm font-light text-muted-foreground leading-relaxed">
-              The Pantheon earrings embody architectural elegance with their clean, geometric design. 
-              Inspired by classical Roman architecture, these statement pieces feature a sophisticated 
-              interplay of curves and angles that catch and reflect light beautifully.
+              {product?.description ||
+                "The Pantheon earrings embody architectural elegance with their clean, geometric design. Inspired by classical Roman architecture, these statement pieces feature a sophisticated interplay of curves and angles that catch and reflect light beautifully."}
             </p>
             <p className="text-sm font-light text-muted-foreground leading-relaxed">
-              Each earring is meticulously crafted from premium sterling silver with an 18k gold 
-              plating, ensuring both durability and luxury. The minimalist aesthetic makes them 
+              Each earring is meticulously crafted from premium sterling silver with an 18k gold
+              plating, ensuring both durability and luxury. The minimalist aesthetic makes them
               perfect for both everyday wear and special occasions.
             </p>
           </div>
