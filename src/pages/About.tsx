@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { usePageMeta } from "@/lib/usePageMeta";
 import { PackageCheck, Sparkles, Truck } from "lucide-react";
 import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
@@ -26,9 +26,10 @@ const steps = [
 ];
 
 const About = () => {
-  useEffect(() => {
-    document.title = `About — ${BRAND.name}`;
-  }, []);
+  usePageMeta({
+    title: `About — ${BRAND.name}`,
+    description: "Botify spots what's trending online, hand-picks the winners, and ships them to you.",
+  });
 
   return (
     <div className="min-h-screen bg-background">

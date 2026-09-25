@@ -21,14 +21,7 @@ const Footer = () => (
     <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
       <div className="md:col-span-2">
         <Logo className="h-10" />
-        <p className="text-muted-foreground max-w-sm mt-6 mb-8 font-light">{BRAND.tagline}</p>
-        <div className="flex gap-6">
-          {["Instagram", "TikTok", "YouTube"].map((s) => (
-            <a key={s} href="#" className="text-muted-foreground hover:text-foreground transition-colors uppercase text-xs font-bold tracking-widest">
-              {s}
-            </a>
-          ))}
-        </div>
+        <p className="text-muted-foreground max-w-sm mt-6 font-light">{BRAND.tagline}</p>
       </div>
       <div className="grid grid-cols-2 gap-8 md:col-span-1">
         <div>

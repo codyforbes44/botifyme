@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { usePageMeta } from "@/lib/usePageMeta";
 import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import { BRAND } from "@/lib/brand";
@@ -29,9 +29,10 @@ const faqs = [
 ];
 
 const Faq = () => {
-  useEffect(() => {
-    document.title = `FAQ — ${BRAND.name}`;
-  }, []);
+  usePageMeta({
+    title: `FAQ — ${BRAND.name}`,
+    description: "Answers about ordering, shipping, returns, and product availability at Botify.",
+  });
 
   return (
     <div className="min-h-screen bg-background">
