@@ -9,6 +9,17 @@ const json = (body: unknown, status = 200) =>
 
 const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("list") }),
+  z.object({ action: z.literal("list_all") }),
+  z.object({
+    action: z.literal("update"),
+    id: z.string().startsWith("gid://shopify/Product/"),
+    title: z.string().trim().min(1).max(255),
+    descriptionHtml: z.string().max(20000),
+    price: z.string().regex(/^\d+(\.\d{1,2})?$/),
+    compareAtPrice: z.string().regex(/^\d+(\.\d{1,2})?$/).nullable(),
+    removeMediaIds: z.array(z.string()).max(50),
+    addImageUrls: z.array(z.string().url()).max(20),
+  }),
   z.object({ action: z.literal("publish"), id: z.string().startsWith("gid://shopify/Product/") }),
   z.object({ action: z.literal("reject"), id: z.string().startsWith("gid://shopify/Product/") }),
 ]);
@@ -42,6 +53,39 @@ Deno.serve(async (req) => {
         collections(first: 5) { nodes { handle } }
       } } }`);
       return json({ drafts: d.products.nodes });
+    }
+    if (b.action === "list_all") {
+      const d = await adminGql(`{ products(first: 100, sortKey: UPDATED_AT, reverse: true) { nodes {
+        id title handle status descriptionHtml
+        media(first: 20) { nodes { id ... on MediaImage { image { url altText } } } }
+        variants(first: 1) { nodes { id price compareAtPrice } }
+      } } }`);
+      return json({ products: d.products.nodes });
+    }
+    if (b.action === "update") {
+      const r = await adminGql(
+        `mutation($p: ProductUpdateInput!, $m: [CreateMediaInput!]){ productUpdate(product:$p, media:$m){ userErrors{ message } } }`,
+        { p: { id: b.id, title: b.title, descriptionHtml: b.descriptionHtml },
+          m: b.addImageUrls.map((u) => ({ originalSource: u, mediaContentType: "IMAGE" })) },
+      );
+      if (r.productUpdate.userErrors.length) return json({ error: r.productUpdate.userErrors[0].message }, 422);
+      if (b.removeMediaIds.length) {
+        const d = await adminGql(
+          `mutation($id:ID!,$m:[ID!]!){ productDeleteMedia(productId:$id, mediaIds:$m){ mediaUserErrors{ message } } }`,
+          { id: b.id, m: b.removeMediaIds },
+        );
+        if (d.productDeleteMedia.mediaUserErrors.length) return json({ error: d.productDeleteMedia.mediaUserErrors[0].message }, 422);
+      }
+      const v = await adminGql(`query($id:ID!){ product(id:$id){ variants(first:1){ nodes{ id } } } }`, { id: b.id });
+      const vid = v.product.variants.nodes[0]?.id;
+      if (vid) {
+        const pr = await adminGql(
+          `mutation($id:ID!,$v:[ProductVariantsBulkInput!]!){ productVariantsBulkUpdate(productId:$id, variants:$v){ userErrors{ message } } }`,
+          { id: b.id, v: [{ id: vid, price: b.price, compareAtPrice: b.compareAtPrice }] },
+        );
+        if (pr.productVariantsBulkUpdate.userErrors.length) return json({ error: pr.productVariantsBulkUpdate.userErrors[0].message }, 422);
+      }
+      return json({ ok: true });
     }
     if (b.action === "publish") {
       const r = await adminGql(
