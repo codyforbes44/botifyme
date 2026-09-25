@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { RotateCcw, ShieldCheck, Sparkles, Truck } from "lucide-react";
+import { RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 import ProductCard from "@/components/product/ProductCard";
