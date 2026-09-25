@@ -71,14 +71,11 @@ const Index = () => {
 
         {/* Trust strip */}
         <section aria-label="Why shop with us" className="border-y border-border">
-          <ul className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4">
-            {trust.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex items-center gap-4 px-6 py-6 border-border [&:not(:last-child)]:lg:border-r">
+          <ul className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3">
+            {trust.map(({ icon: Icon, title }) => (
+              <li key={title} className="flex items-center gap-4 px-6 py-6 border-border [&:not(:last-child)]:sm:border-r">
                 <Icon size={22} className="text-primary shrink-0" />
-                <div>
-                  <p className="text-sm font-bold uppercase tracking-widest">{title}</p>
-                  <p className="text-xs text-muted-foreground">{text}</p>
-                </div>
+                <p className="text-sm font-bold uppercase tracking-widest">{title}</p>
               </li>
             ))}
           </ul>
