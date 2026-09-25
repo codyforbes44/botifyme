@@ -59,7 +59,7 @@ const Index = () => {
               <Link to="/category/shop" className="px-10 py-4 bg-primary text-primary-foreground font-bold uppercase tracking-widest hover:bg-foreground transition-all hover:-translate-y-1">
                 Shop trending now
               </Link>
-              <Link to="/about/our-story" className="px-10 py-4 border border-highlight/40 text-highlight font-bold uppercase tracking-widest hover:bg-highlight/10 transition-all">
+              <Link to="/about" className="px-10 py-4 border border-highlight/40 text-highlight font-bold uppercase tracking-widest hover:bg-highlight/10 transition-all">
                 How it works
               </Link>
             </div>

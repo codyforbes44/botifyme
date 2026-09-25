@@ -91,9 +91,6 @@ const ProductInfo = ({ product }: { product: Product }) => {
           <div key={opt.name} className="space-y-2">
             <div className="flex justify-between items-center">
               <span className="text-sm font-light text-foreground">{opt.name}</span>
-              {dept?.sized && opt.name.toLowerCase() === "size" && (
-                <Link to="/about/size-guide" className="text-xs underline text-muted-foreground hover:text-primary">Size guide</Link>
-              )}
             </div>
             <div className="flex flex-wrap gap-2">
               {opt.values.map((val) => {
