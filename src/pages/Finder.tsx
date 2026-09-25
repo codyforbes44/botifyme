@@ -47,7 +47,7 @@ const Finder = () => {
   const autoRan = useRef(false);
 
   useEffect(() => {
-    document.title = "Find it with AI - Botify";
+    document.title = "Find it with AI - BOTIFY";
   }, []);
 
   useEffect(() => {
