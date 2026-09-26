@@ -25,7 +25,7 @@ const navItems = [
 const newMenuColumns = [
   {
     title: "ALL NEW ARRIVALS",
-    links: [{ name: "Shop all new", href: "/category/new-in" }],
+    links: [{ name: "All New Arrivals", href: "/category/new-in" }],
   },
   {
     title: "NOW TRENDING",
