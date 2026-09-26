@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import ShoppingBag from "./ShoppingBag";
 import Logo from "@/components/Logo";
 import { useCartStore } from "@/stores/cartStore";
@@ -24,20 +25,22 @@ const Navigation = () => {
   return (
     <>
       {/* Announcement bar */}
-      <div className="bg-primary text-primary-foreground text-[11px] font-bold uppercase tracking-[0.2em] text-center py-2 px-4">
+      <div className="bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-[0.18em] text-center py-2 px-4">
         Free shipping over {BRAND.freeShippingThreshold} · 30-day returns
       </div>
 
-      <nav className="relative flex items-center justify-between px-4 md:px-6 py-4 backdrop-blur-xl border-b border-border bg-background/80">
+      <nav aria-label="Primary navigation" className="relative flex min-h-16 items-center justify-between px-4 md:px-8 py-3 border-b border-border bg-background/95">
         <div className="flex items-center gap-2">
-          <button
-            className="md:hidden p-2 -ml-2"
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden -ml-2"
             onClick={() => setIsMobileMenuOpen((v) => !v)}
             aria-label="Toggle menu"
             aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          </Button>
           <Logo />
         </div>
 
@@ -65,17 +68,18 @@ const Navigation = () => {
         </div>
 
         <div className="flex items-center gap-1 md:gap-3">
-          <button
-            className="p-2 hover:bg-secondary rounded-full transition-colors"
+          <Button
+            variant="ghost"
+            className="px-3"
             aria-label={`Open cart, ${totalItems} items`}
             onClick={() => setIsShoppingBagOpen(true)}
           >
-            <span className="text-sm uppercase tracking-tighter font-bold">Cart ({totalItems})</span>
-          </button>
+            <span aria-live="polite" className="text-xs uppercase font-bold tracking-wider">Bag ({totalItems})</span>
+          </Button>
         </div>
 
         {isMobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 bg-surface border-b border-border z-50 px-6 py-6 space-y-4">
+          <div className="md:hidden absolute top-full left-0 right-0 max-h-[calc(100vh-5rem)] overflow-y-auto bg-surface border-b border-border z-50 px-6 py-7 space-y-5">
             {navItems.map((item) => (
               <Link
                 key={item.href}

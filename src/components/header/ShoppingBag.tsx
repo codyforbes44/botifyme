@@ -26,20 +26,19 @@ const ShoppingBag = ({ isOpen, onClose, onViewFavorites }: ShoppingBagProps) => 
   const handleCheckout = () => {
     const url = getCheckoutUrl();
     if (url) {
-      window.open(url, "_blank");
-      onClose();
+      window.location.assign(url);
     }
   };
 
   return (
     <div className="fixed inset-0 z-50 h-screen">
-      <div className="absolute inset-0 bg-foreground/50 h-screen" onClick={onClose} />
+      <div className="absolute inset-0 bg-background/80 h-screen" onClick={onClose} />
       <div className="absolute right-0 top-0 h-screen w-full max-w-sm bg-background border-l border-border animate-slide-in-right flex flex-col">
         <div className="flex items-center justify-between p-6 border-b border-border">
-          <h2 className="text-lg font-light text-foreground">Shopping Bag</h2>
-          <button onClick={onClose} className="p-2 text-foreground hover:text-muted-foreground" aria-label="Close">
+          <h2 className="font-display text-3xl italic text-foreground">Your bag</h2>
+          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close">
             <X size={20} />
-          </button>
+          </Button>
         </div>
 
         <div className="flex-1 flex flex-col p-6 min-h-0">
@@ -82,21 +81,25 @@ const ShoppingBag = ({ isOpen, onClose, onViewFavorites }: ShoppingBagProps) => 
                         <p className="text-sm font-light text-foreground">{formatPrice(item.price)}</p>
                       </div>
                       <div className="flex items-center border border-border w-fit mt-2">
-                        <button
+                        <Button
+                          variant="ghost"
+                          size="icon"
                           onClick={() => updateQuantity(item.variantId, item.quantity - 1)}
-                          className="p-2 hover:bg-muted/50"
+                          className="h-10 w-10"
                           aria-label="Decrease quantity"
                         >
                           <Minus size={14} />
-                        </button>
+                        </Button>
                         <span className="px-3 py-2 text-sm font-light min-w-[40px] text-center">{item.quantity}</span>
-                        <button
+                        <Button
+                          variant="ghost"
+                          size="icon"
                           onClick={() => updateQuantity(item.variantId, item.quantity + 1)}
-                          className="p-2 hover:bg-muted/50"
+                          className="h-10 w-10"
                           aria-label="Increase quantity"
                         >
                           <Plus size={14} />
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   </div>
