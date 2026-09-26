@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Product } from "@/lib/products";
+import DOMPurify from "dompurify";
 
 const Section = ({ title, children, defaultOpen = false }: { title: string; children: ReactNode; defaultOpen?: boolean }) => {
   const [open, setOpen] = useState(defaultOpen);
@@ -51,7 +52,7 @@ const ProductDescription = ({ product }: { product: Product }) => {
         {product.descriptionHtml ? (
           <div
             className="text-sm font-light text-muted-foreground leading-relaxed space-y-3 [&_ul]:list-disc [&_ul]:pl-5"
-            dangerouslySetInnerHTML={{ __html: product.descriptionHtml }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(product.descriptionHtml) }}
           />
         ) : (
           <p className="text-sm font-light text-muted-foreground">{product.description}</p>

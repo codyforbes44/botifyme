@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import ImageZoom from "./ImageZoom";
 import type { Product } from "@/lib/products";
+import { Button } from "@/components/ui/button";
 
 // Expected order per listing checklist: hero, lifestyle, scale reference, detail close-up.
 const ProductImageGallery = ({ product }: { product: Product }) => {
@@ -56,12 +57,16 @@ const ProductImageGallery = ({ product }: { product: Product }) => {
         {images.length > 1 && (
           <div className="flex justify-center mt-4 gap-2">
             {images.map((_, i) => (
-              <button
+              <Button
+                variant="ghost"
+                size="icon"
                 key={i}
                 aria-label={`Image ${i + 1}`}
                 onClick={() => setCurrent(i)}
-                className={`w-2 h-2 rounded-full ${i === current ? "bg-foreground" : "bg-muted"}`}
-              />
+                className="h-10 w-10 p-0"
+              >
+                <span className={`block h-2 w-2 ${i === current ? "bg-primary" : "bg-muted"}`} />
+              </Button>
             ))}
           </div>
         )}

@@ -55,7 +55,7 @@ const Navigation = () => {
               <span className="inline-flex items-center gap-1">Fashion <ChevronDown size={14} /></span>
             </NavLink>
             <div className="absolute left-1/2 -translate-x-1/2 top-full pt-4 hidden group-hover:block group-focus-within:block z-50">
-              <div className="bg-surface border border-border p-4 grid grid-cols-2 gap-2 w-[520px]">
+              <div className="bg-surface border border-border p-4 grid grid-cols-2 gap-2 w-[min(520px,calc(100vw-2rem))]">
                 {DEPARTMENTS.map((d) => (
                   <Link key={d.slug} to={`/category/${d.slug}`} className="flex items-center gap-3 p-2 hover:bg-secondary">
                     <img src={d.image} alt="" loading="lazy" className="w-10 h-12 object-cover" />

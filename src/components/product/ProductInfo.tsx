@@ -63,8 +63,8 @@ const ProductInfo = ({ product }: { product: Product }) => {
 
       <div className="flex justify-between items-start gap-4">
         <div>
-          <p className="text-sm font-light text-muted-foreground mb-1">{product.productType}</p>
-          <h1 className="text-2xl md:text-3xl font-light text-foreground">{product.name}</h1>
+          <p className="editorial-kicker mb-2">{product.productType}</p>
+          <h1 className="text-4xl md:text-6xl italic leading-[0.95] text-foreground">{product.name}</h1>
         </div>
         <div className="text-right">
           {compare && (
@@ -102,15 +102,18 @@ const ProductInfo = ({ product }: { product: Product }) => {
                 const selected = variant?.selectedOptions.some((so) => so.name === opt.name && so.value === val);
                 const soldOut = match && !match.availableForSale;
                 return (
-                  <button
+                  <Button
+                    variant="outline"
                     key={val}
                     disabled={!match}
                     onClick={() => match && setVariantId(match.id)}
                     title={soldOut ? "Sold out" : undefined}
-                    className={`px-3 h-9 text-sm font-light border ${selected ? "border-primary text-primary" : "border-border"} ${soldOut ? "line-through text-muted-foreground" : ""} disabled:opacity-40`}
+                    aria-pressed={selected}
+                    aria-label={`${opt.name}: ${val}${soldOut ? ", sold out" : ""}`}
+                    className={`px-3 h-10 text-sm normal-case tracking-normal ${selected ? "border-primary bg-primary text-primary-foreground" : "border-border"} ${soldOut ? "line-through text-muted-foreground" : ""} disabled:opacity-40`}
                   >
                     {val}
-                  </button>
+                  </Button>
                 );
               })}
             </div>

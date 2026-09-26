@@ -38,6 +38,7 @@ const FilterSortBar = ({
                 <SelectItem value="name" className="hover:bg-transparent hover:underline data-[state=checked]:bg-transparent data-[state=checked]:underline pl-2 [&>span:first-child]:hidden">Name A-Z</SelectItem>
               </SelectContent>
             </Select>
+          </div>
         </div>
       </section>
   );
