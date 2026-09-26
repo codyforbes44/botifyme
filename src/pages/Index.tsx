@@ -40,7 +40,7 @@ const Index = () => {
       <Header />
       <main id="main-content">
         {/* Hero */}
-        <section className="relative min-h-[calc(100svh-7rem)] md:min-h-[720px] flex items-end overflow-hidden px-4 py-12 md:px-8 md:py-20">
+        <section className="relative h-[calc(100svh-7rem)] min-h-[620px] max-h-[820px] flex items-end overflow-hidden px-4 py-12 md:px-8 md:py-20">
           <img
             src={halloweenHero}
             alt="Halloween fashion accessories curated by Botify"

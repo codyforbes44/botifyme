@@ -74,7 +74,12 @@ const CategoryView = () => {
         <FilterSortBar itemCount={filtered.length} sortBy={sortBy} setSortBy={setSortBy} />
 
         {(sizes.length > 0 || colors.length > 0) && (
-          <div className="px-4 md:px-8 py-4 border-b border-border space-y-3 overflow-x-auto">
+          <details className="group border-b border-border px-4 md:px-8" open={false}>
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider">
+              Filter options
+              <span aria-hidden className="text-primary group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <div className="max-h-[45svh] space-y-4 overflow-y-auto pb-5">
             {sizes.length > 0 && (
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs uppercase tracking-widest text-muted-foreground w-14">Size</span>
@@ -87,7 +92,8 @@ const CategoryView = () => {
                 {colors.map((c) => chip(c, color === c, () => setColor(color === c ? null : c)))}
               </div>
             )}
-          </div>
+            </div>
+          </details>
         )}
 
         <section className="mx-auto max-w-7xl px-4 md:px-8 py-8 md:py-14">
