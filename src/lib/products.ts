@@ -151,7 +151,13 @@ export async function fetchProducts(opts: FetchProductsOptions = {}): Promise<Pr
   const isNewest = categorySlug === "new-in";
   const isSale = categorySlug === "sale";
   if (categorySlug === "fashion") query = FASHION_TYPES.map((t) => `product_type:"${t}"`).join(" OR ");
-  else if (dept) query = `product_type:"${dept.productType}"`;
+  else if (dept) {
+    const parts = [
+      ...dept.matchTypes.map((t) => `product_type:"${t}"`),
+      ...dept.matchTags.map((t) => `tag:"${t}"`),
+    ];
+    query = parts.join(" OR ");
+  }
   else if (categorySlug && categorySlug !== "shop" && !isNewest && !isSale) query = `product_type:${categorySlug}`;
 
   const { sortKey, reverse } = isNewest || isSale
