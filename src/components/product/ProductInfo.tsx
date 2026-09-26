@@ -149,7 +149,7 @@ const ProductInfo = ({ product }: { product: Product }) => {
         <Button
           onClick={handleAdd}
           disabled={!available || isLoading}
-          className="w-full h-12 font-light rounded-none"
+          className="sticky bottom-0 z-20 w-full h-12 shadow-[0_-8px_24px_hsl(var(--background))] lg:static lg:shadow-none"
         >
           {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : available ? "Add to Bag" : "Sold out"}
         </Button>

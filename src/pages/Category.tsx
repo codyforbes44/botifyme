@@ -12,6 +12,7 @@ import { fetchProducts, TRENDING_HANDLE, type SortOption } from "@/lib/products"
 import NotFound from "./NotFound";
 import { getDepartment, DEPARTMENTS } from "@/lib/departments";
 import fashionHero from "@/assets/fashion-hero.jpg";
+import { Button } from "@/components/ui/button";
 
 const optionValues = (products: Awaited<ReturnType<typeof fetchProducts>>, name: string) => {
   const set = new Set<string>();
@@ -47,9 +48,9 @@ const CategoryView = () => {
   usePageMeta({ description: "Shop the latest viral finds, hand-picked and quality-checked by Botify." });
 
   const chip = (val: string, active: boolean, onClick: () => void) => (
-    <button key={val} aria-pressed={active} onClick={onClick} className={`px-3 h-9 text-xs font-bold uppercase tracking-wider border ${active ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-foreground"}`}>
+    <Button key={val} variant="outline" size="sm" aria-pressed={active} onClick={onClick} className={`${active ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-foreground"}`}>
       {val}
-    </button>
+    </Button>
   );
 
   const content = (

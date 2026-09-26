@@ -109,10 +109,10 @@ const Index = () => {
         </section>
 
         {/* Trust strip */}
-        <section aria-label="Why shop with us" className="border-y border-border">
+        <section aria-label="Why shop with us" className="border-b border-border">
           <ul className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3">
             {trust.map(({ icon: Icon, title }) => (
-              <li key={title} className="flex items-center gap-4 px-6 py-6 border-border [&:not(:last-child)]:sm:border-r">
+              <li key={title} className="flex items-center gap-4 px-4 md:px-6 py-5 border-b last:border-b-0 sm:border-b-0 border-border [&:not(:last-child)]:sm:border-r">
                 <Icon size={22} className="text-primary shrink-0" />
                 <p className="text-sm font-bold uppercase tracking-widest">{title}</p>
               </li>
