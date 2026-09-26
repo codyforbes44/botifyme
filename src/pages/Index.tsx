@@ -47,7 +47,7 @@ const Index = () => {
             width={1920}
             height={1088}
             fetchPriority="high"
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="absolute inset-0 h-full w-full object-cover object-left sm:object-center"
           />
           <div className="absolute inset-0 bg-background/35" />
           <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-transparent to-background/70" />
