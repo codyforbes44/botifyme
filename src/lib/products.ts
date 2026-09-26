@@ -156,6 +156,8 @@ export async function fetchProducts(opts: FetchProductsOptions = {}): Promise<Pr
       ...dept.matchTypes.map((t) => `product_type:"${t}"`),
       ...dept.matchTags.map((t) => `tag:"${t}"`),
     ];
+    // Game Day products aren't tagged yet; match their football titles until they are.
+    if (dept.slug === "game-day") parts.push("title:football");
     query = parts.join(" OR ");
   }
   else if (categorySlug && categorySlug !== "shop" && !isNewest && !isSale) query = `product_type:${categorySlug}`;
