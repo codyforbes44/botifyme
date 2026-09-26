@@ -8,6 +8,7 @@ import ProductInfo from "../components/product/ProductInfo";
 import ProductDescription from "../components/product/ProductDescription";
 import ProductCarousel from "../components/content/ProductCarousel";
 import { fetchProductByHandle } from "@/lib/products";
+import NotFound from "./NotFound";
 import {
   Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
@@ -56,15 +57,7 @@ const ProductDetail = () => {
   }
 
   if (!product) {
-    return (
-      <div className="min-h-screen bg-background">
-        <Header />
-        <main className="pt-6 px-6">
-          <p className="text-sm font-light text-muted-foreground">This product could not be found.</p>
-        </main>
-        <Footer />
-      </div>
-    );
+    return <NotFound />;
   }
 
   const type = product.productType;
