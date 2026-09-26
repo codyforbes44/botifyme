@@ -17,6 +17,7 @@ import ShippingPolicy from "./pages/ShippingPolicy";
 import Contact from "./pages/Contact";
 import Finder from "./pages/Finder";
 import Auth from "./pages/Auth";
+import Grok from "./pages/Grok";
 import AdminListings from "./pages/AdminListings";
 import AdminProducts from "./pages/AdminProducts";
 import { useCartSync } from "./hooks/useCartSync";
