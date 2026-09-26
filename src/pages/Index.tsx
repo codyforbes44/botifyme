@@ -8,6 +8,7 @@ import ProductCard from "@/components/product/ProductCard";
 import { fetchProducts, TRENDING_HANDLE } from "@/lib/products";
 import { BRAND } from "@/lib/brand";
 import { DEPARTMENTS } from "@/lib/departments";
+import halloweenHero from "@/assets/botify-halloween-hero.jpg";
 
 const trust = [
   { icon: ShieldCheck, title: "Secure checkout by Shopify", text: "" },
@@ -40,9 +41,16 @@ const Index = () => {
       <main>
         {/* Hero */}
         <section className="relative min-h-[min(80vh,760px)] flex flex-col items-center justify-center overflow-hidden px-6 py-24">
-          <div className="absolute inset-0 bg-gradient-to-b from-highlight/10 via-transparent to-transparent opacity-50" />
-          <div className="absolute -top-24 -left-24 w-96 h-96 bg-primary/20 blur-[120px] rounded-full" />
-          <div className="absolute top-1/2 -right-24 w-80 h-80 bg-highlight/20 blur-[120px] rounded-full" />
+          <img
+            src={halloweenHero}
+            alt="Halloween fashion accessories curated by Botify"
+            width={1920}
+            height={1088}
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover object-left sm:object-center"
+          />
+          <div className="absolute inset-0 bg-background/35" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-transparent to-background/70" />
           <div className="relative z-10 text-center">
             <div className="inline-flex items-center gap-2 px-4 py-1 mb-6 border border-primary text-primary text-xs font-bold tracking-[0.2em] uppercase rounded-full">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
