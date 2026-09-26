@@ -15,6 +15,8 @@ export interface Department {
   matchTypes: string[];
   /** Shopify tags that also belong to this department */
   matchTags: string[];
+  /** Title substrings that also belong to this department (matched case-insensitively by Shopify) */
+  matchTitleKeywords: string[];
   blurb: string;
   image: string;
   adult: boolean;
