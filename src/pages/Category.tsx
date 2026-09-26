@@ -21,7 +21,6 @@ const optionValues = (products: Awaited<ReturnType<typeof fetchProducts>>, name:
 
 const CategoryView = () => {
   const { category } = useParams();
-  const [filtersOpen, setFiltersOpen] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [size, setSize] = useState<string | null>(null);
   const [color, setColor] = useState<string | null>(null);
@@ -48,7 +47,7 @@ const CategoryView = () => {
   usePageMeta({ description: "Shop the latest viral finds, hand-picked and quality-checked by Botify." });
 
   const chip = (val: string, active: boolean, onClick: () => void) => (
-    <button key={val} onClick={onClick} className={`px-3 h-8 text-xs font-bold uppercase tracking-widest border ${active ? "border-primary text-primary" : "border-border hover:border-foreground"}`}>
+    <button key={val} aria-pressed={active} onClick={onClick} className={`px-3 h-9 text-xs font-bold uppercase tracking-wider border ${active ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-foreground"}`}>
       {val}
     </button>
   );
@@ -56,25 +55,25 @@ const CategoryView = () => {
   const content = (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className={isFashion ? "" : "pt-6"}>
+      <main id="main-content">
         {isFashion ? (
-          <section className="relative h-72 md:h-96 overflow-hidden border-b border-border">
+          <section className="relative min-h-[420px] md:min-h-[520px] overflow-hidden border-b border-border">
             <img src={dept?.image ?? fashionHero} alt="" className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-            <div className="relative h-full max-w-7xl mx-auto px-6 flex flex-col justify-end pb-10">
-              <p className="text-xs font-bold tracking-[0.3em] uppercase text-primary mb-2">BOTIFY Fashion</p>
-              <h1 className="font-display text-4xl md:text-6xl font-bold tracking-tighter uppercase">{title}</h1>
-              <p className="text-muted-foreground mt-2 max-w-lg">{dept?.blurb ?? "Swim, intimates, jewelry and more — curated drops."}</p>
+            <div className="relative min-h-[420px] md:min-h-[520px] max-w-7xl mx-auto px-4 md:px-8 flex flex-col justify-end pb-10 md:pb-14">
+              <p className="editorial-kicker mb-3">BOTIFY Fashion</p>
+              <h1 className="font-display text-5xl sm:text-7xl md:text-8xl leading-[0.9] italic">{title}</h1>
+              <p className="text-foreground/75 mt-5 max-w-lg text-sm md:text-base">{dept?.blurb ?? "Swim, intimates, jewelry and more — curated drops."}</p>
             </div>
           </section>
         ) : (
           <CategoryHeader category={title} />
         )}
 
-        <FilterSortBar filtersOpen={filtersOpen} setFiltersOpen={setFiltersOpen} itemCount={filtered.length} sortBy={sortBy} setSortBy={setSortBy} />
+        <FilterSortBar itemCount={filtered.length} sortBy={sortBy} setSortBy={setSortBy} />
 
         {(sizes.length > 0 || colors.length > 0) && (
-          <div className="px-6 py-4 border-b border-border space-y-3">
+          <div className="px-4 md:px-8 py-4 border-b border-border space-y-3 overflow-x-auto">
             {sizes.length > 0 && (
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs uppercase tracking-widest text-muted-foreground w-14">Size</span>
@@ -90,9 +89,9 @@ const CategoryView = () => {
           </div>
         )}
 
-        <section className="px-6 py-10">
+        <section className="mx-auto max-w-7xl px-4 md:px-8 py-8 md:py-14">
           {isLoading ? (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-px bg-border">
               {Array.from({ length: 4 }).map((_, i) => <div key={i} className={`${isFashion ? "aspect-[3/4]" : "aspect-square"} bg-surface-raised animate-pulse`} />)}
             </div>
           ) : filtered.length === 0 ? (
@@ -101,7 +100,7 @@ const CategoryView = () => {
               <p className="text-muted-foreground">New drops land soon.</p>
             </div>
           ) : (
-            <div className={`grid grid-cols-2 lg:grid-cols-4 gap-6 ${isFashion ? "[&_.aspect-square]:aspect-[3/4]" : ""}`}>
+            <div className={`grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-px bg-border ${isFashion ? "[&_.aspect-square]:aspect-[3/4]" : ""}`}>
               {filtered.map((p) => <ProductCard key={p.id} product={p} />)}
             </div>
           )}
