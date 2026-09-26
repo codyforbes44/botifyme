@@ -8,3 +8,6 @@ verify_jwt = false
 
 [functions.listing-admin]
 verify_jwt = false
+
+[functions.grok-slack-token]
+verify_jwt = false
