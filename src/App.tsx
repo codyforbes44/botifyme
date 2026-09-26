@@ -31,6 +31,9 @@ const CartSync = () => {
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
+      <a href="#main-content" className="fixed left-3 top-3 z-[100] -translate-y-24 bg-primary px-4 py-3 font-semibold text-primary-foreground focus:translate-y-0">
+        Skip to content
+      </a>
       <Toaster />
       <Sonner />
       <CartSync />
