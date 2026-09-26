@@ -34,22 +34,22 @@ const About = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="max-w-4xl mx-auto px-6 py-20">
-        <p className="text-xs font-bold tracking-[0.3em] uppercase text-primary mb-4">About</p>
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8">About Botify</h1>
-        <p className="text-lg md:text-xl text-muted-foreground font-light leading-relaxed max-w-2xl mb-20">
+      <main id="main-content" className="max-w-5xl mx-auto px-4 md:px-8 py-14 md:py-24">
+        <p className="editorial-kicker mb-4">About</p>
+        <h1 className="text-6xl sm:text-7xl md:text-9xl italic leading-none mb-8">About Botify</h1>
+        <p className="font-display text-2xl md:text-4xl text-foreground/80 leading-tight max-w-3xl mb-16 md:mb-24">
           Botify hunts the internet for the products everyone is talking about. We hand-pick the winners, stock them,
           and ship them to you — no endless scrolling, no knockoffs.
         </p>
 
-        <div className="space-y-px bg-border border border-border">
+        <div className="grid border-y border-border md:grid-cols-3">
           {steps.map(({ n, icon: Icon, title, text }) => (
-            <div key={n} className="bg-background flex items-start gap-6 p-8">
-              <Icon className="text-primary shrink-0 mt-1" size={26} />
+            <div key={n} className="bg-background border-b last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0 border-border p-6 md:p-8">
+              <Icon className="text-primary mb-12" size={26} />
               <div>
                 <div className="flex items-baseline gap-3 mb-2">
                   <span className="text-xs font-bold tracking-[0.3em] text-muted-foreground">{n}</span>
-                  <h2 className="text-2xl font-bold tracking-tighter">{title}</h2>
+                  <h2 className="text-3xl italic">{title}</h2>
                 </div>
                 <p className="text-muted-foreground font-light leading-relaxed max-w-xl">{text}</p>
               </div>

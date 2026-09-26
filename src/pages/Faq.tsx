@@ -37,15 +37,15 @@ const Faq = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="max-w-3xl mx-auto px-6 py-20">
-        <p className="text-xs font-bold tracking-[0.3em] uppercase text-primary mb-4">Help center</p>
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-16">FAQ</h1>
+      <main id="main-content" className="max-w-4xl mx-auto px-4 md:px-8 py-14 md:py-24">
+        <p className="editorial-kicker mb-4">Help center</p>
+        <h1 className="text-7xl md:text-9xl italic leading-none mb-14">FAQ</h1>
 
         <div className="space-y-px bg-border border border-border">
           {faqs.map(({ q, a }) => (
-            <div key={q} className="bg-background p-8">
-              <h2 className="text-lg md:text-xl font-bold tracking-tighter mb-3 flex items-start gap-3">
-                <span className="text-highlight text-xs mt-1.5">+</span>
+            <div key={q} className="bg-background grid gap-3 p-6 md:grid-cols-[2rem_1fr_2fr] md:gap-6 md:p-8">
+              <span className="text-highlight text-sm">+</span>
+              <h2 className="text-2xl md:text-3xl italic leading-tight">
                 {q}
               </h2>
               <p className="text-muted-foreground font-light leading-relaxed">{a}</p>

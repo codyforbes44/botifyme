@@ -72,8 +72,8 @@ const ProductDetail = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="pt-6">
-        <section className="w-full px-6">
+      <main id="main-content" className="pt-6">
+        <section className="w-full px-4 md:px-8 max-w-[1600px] mx-auto">
           <div className="lg:hidden mb-6">
             <Breadcrumb>
               <BreadcrumbList>
@@ -94,13 +94,13 @@ const ProductDetail = () => {
         </section>
 
         <section className="w-full mt-16 lg:mt-24">
-          <h2 className="mb-4 px-6 text-sm font-light text-foreground">You might also like</h2>
+          <h2 className="mb-6 px-4 md:px-8 font-display text-4xl italic text-foreground">You might also like</h2>
           <ProductCarousel excludeId={product.id} />
         </section>
 
         {type && (
           <section className="w-full">
-            <h2 className="mb-4 px-6 text-sm font-light text-foreground">Our other {type}</h2>
+            <h2 className="mb-6 px-4 md:px-8 font-display text-4xl italic text-foreground">More {type}</h2>
             <ProductCarousel categorySlug={type.toLowerCase()} excludeId={product.id} />
           </section>
         )}
