@@ -40,6 +40,23 @@ const newMenuColumns = [
   },
 ];
 
+const subMenus: Record<string, { name: string; href: string }[]> = {
+  "/category/clothing": [
+    { name: "T-Shirts & Tanks", href: "/category/tees-tanks" },
+    { name: "Jumpsuits & Rompers", href: "/category/jumpsuits-rompers" },
+    { name: "Socks & Hosiery", href: "/category/socks-hosiery" },
+  ],
+  "/category/lingerie": [
+    { name: "Intimates & Shapewear", href: "/category/intimates" },
+  ],
+  "/category/swim": [
+    { name: "Swimwear & Beachwear", href: "/category/swimwear" },
+  ],
+  "/category/accessories": [
+    { name: "Jewelry", href: "/category/jewelry" },
+  ],
+};
+
 const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isShoppingBagOpen, setIsShoppingBagOpen] = useState(false);
@@ -104,6 +121,24 @@ const Navigation = () => {
                 </div>
               </div>
             </div>
+          ) : subMenus[item.href] ? (
+            <div key={item.href} className="group relative">
+              <NavLink
+                to={item.href}
+                className={(state) => `${linkClass(state)} ${item.accent ? "text-destructive hover:text-destructive/80" : ""}`}
+              >
+                <span className="inline-flex items-center gap-1">{item.name}<ChevronDown size={13} /></span>
+              </NavLink>
+              <div className="invisible absolute left-0 top-full z-50 pt-4 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div className="w-56 border border-border bg-surface p-6 shadow-xl">
+                  <div className="space-y-3">
+                    {subMenus[item.href].map((link) => (
+                      <Link key={link.href} to={link.href} className="block text-sm font-semibold hover:text-primary">{link.name}</Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
           ) : (
             <NavLink
               key={item.href}
@@ -137,7 +172,23 @@ const Navigation = () => {
               </div>
             </details>
             <div className="divide-y divide-border">
-            {navItems.slice(1).map((item) => (
+            {navItems.slice(1).map((item) => subMenus[item.href] ? (
+              <details key={item.href} className="group py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between font-display text-2xl uppercase hover:text-primary">
+                  {item.name} <ChevronDown size={20} className="transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="mt-3 space-y-2 border-l border-primary pl-4">
+                  <Link to={item.href} onClick={() => setIsMobileMenuOpen(false)} className="block text-sm font-semibold hover:text-primary">
+                    All {item.name.charAt(0) + item.name.slice(1).toLowerCase()}
+                  </Link>
+                  {subMenus[item.href].map((link) => (
+                    <Link key={link.href} to={link.href} onClick={() => setIsMobileMenuOpen(false)} className="block text-sm font-semibold hover:text-primary">
+                      {link.name}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            ) : (
               <Link
                 key={item.href}
                 to={item.href}
