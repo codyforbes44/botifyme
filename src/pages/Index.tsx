@@ -65,6 +65,40 @@ const Index = () => {
               </Link>
             </div>
           </div>
+      </section>
+
+        {/* Halloween HQ seasonal banner */}
+        <section aria-label="Halloween HQ" className="relative overflow-hidden border-y border-border bg-surface">
+          <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute -left-24 top-1/2 -translate-y-1/2 w-72 h-72 bg-primary/15 blur-[110px] rounded-full" />
+            <div className="absolute -right-24 top-1/2 -translate-y-1/2 w-72 h-72 bg-orange-500/15 blur-[110px] rounded-full" />
+          </div>
+          {/* subtle festive motifs */}
+          <div className="absolute inset-0 pointer-events-none select-none text-2xl" aria-hidden="true">
+            <span className="absolute top-5 left-[6%] opacity-25">🎃</span>
+            <span className="absolute bottom-6 left-[20%] opacity-20">🦇</span>
+            <span className="absolute top-7 right-[10%] opacity-20">👻</span>
+            <span className="absolute bottom-5 right-[26%] opacity-20">🎃</span>
+          </div>
+          <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 md:py-20 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div className="text-center md:text-left max-w-2xl">
+              <p className="text-xs font-bold tracking-[0.3em] uppercase text-primary mb-4 flex items-center gap-2 justify-center md:justify-start">
+                <span aria-hidden="true">🎃</span> HALLOWEEN HQ
+              </p>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter mb-4 leading-none">
+                SPOOKY SEASON, <span className="text-primary">SORTED.</span>
+              </h2>
+              <p className="text-muted-foreground font-light leading-relaxed">
+                Costumes, accessories & party picks are live. Shop the collection and find your look before the big night.
+              </p>
+            </div>
+            <Link
+              to="/category/costumes"
+              className="shrink-0 px-10 py-4 bg-orange-500 text-black font-bold uppercase tracking-widest hover:bg-orange-400 transition-all hover:-translate-y-1"
+            >
+              Shop Halloween
+            </Link>
+          </div>
         </section>
 
         {/* Trust strip */}
