@@ -1,3 +1,4 @@
 - [x] Listing loop (waiting: intake password, admin email)
 - [x] BOTIFY share image
 - [x] Mobile-first Obsidian editorial redesign across public storefront pages
+- [ ] Victoria's Secret-style navigation and expanded department taxonomy

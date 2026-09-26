@@ -148,20 +148,26 @@ export async function fetchProducts(opts: FetchProductsOptions = {}): Promise<Pr
 
   let query: string | null = null;
   const dept = getDepartment(categorySlug);
-  if (categorySlug === "new-in") query = "tag:new";
-  else if (categorySlug === "fashion") query = FASHION_TYPES.map((t) => `product_type:"${t}"`).join(" OR ");
+  const isNewest = categorySlug === "new-in";
+  const isSale = categorySlug === "sale";
+  if (categorySlug === "fashion") query = FASHION_TYPES.map((t) => `product_type:"${t}"`).join(" OR ");
   else if (dept) query = `product_type:"${dept.productType}"`;
-  else if (categorySlug && categorySlug !== "shop") query = `product_type:${categorySlug}`;
+  else if (categorySlug && categorySlug !== "shop" && !isNewest && !isSale) query = `product_type:${categorySlug}`;
 
-  const { sortKey, reverse } = sortArgs(sort);
+  const { sortKey, reverse } = isNewest || isSale
+    ? { sortKey: "CREATED_AT", reverse: true }
+    : sortArgs(sort);
   const data = await storefrontApiRequest(
     `query($first: Int!, $query: String, $sortKey: ProductSortKeys, $reverse: Boolean) {
       products(first: $first, query: $query, sortKey: $sortKey, reverse: $reverse) { edges { node { ${PRODUCT_FIELDS} } } }
     }`,
-    { first: limit, query, sortKey, reverse },
+    { first: isSale ? 100 : limit, query, sortKey, reverse },
   );
   const edges = data?.data?.products?.edges ?? [];
-  return edges.map((e: { node: unknown }) => mapProduct(e.node));
+  const products = edges.map((e: { node: unknown }) => mapProduct(e.node));
+  return isSale
+    ? products.filter((product) => product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price.amount))
+    : products;
 }
 
 export async function fetchProductByHandle(handle: string): Promise<Product | null> {
