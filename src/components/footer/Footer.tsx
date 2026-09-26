@@ -17,11 +17,11 @@ const supportLinks = [
 ];
 
 const Footer = () => (
-  <footer className="border-t border-border px-6 py-20 bg-surface mt-24">
-    <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+  <footer className="border-t border-border px-4 md:px-8 py-14 md:py-20 bg-surface mt-16 md:mt-24">
+    <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12">
       <div className="md:col-span-2">
         <Logo className="h-10" />
-        <p className="text-muted-foreground max-w-sm mt-6 font-light">{BRAND.tagline}</p>
+        <p className="font-display text-2xl italic text-foreground/75 max-w-md mt-6">{BRAND.tagline}</p>
       </div>
       <div className="grid grid-cols-2 gap-8 md:col-span-1">
         <div>

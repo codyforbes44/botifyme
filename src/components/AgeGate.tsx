@@ -12,10 +12,10 @@ const AgeGate = ({ children }: { children: React.ReactNode }) => {
   if (ok) return <>{children}</>;
   return (
     <>
-      <div aria-hidden className="blur-xl pointer-events-none select-none">{children}</div>
+      <div className="min-h-screen bg-background" aria-hidden />
       <Dialog open>
         <DialogContent className="rounded-none [&>button]:hidden" onEscapeKeyDown={(e) => e.preventDefault()} onInteractOutside={(e) => e.preventDefault()}>
-          <DialogTitle className="font-display text-2xl font-bold tracking-tighter uppercase">Are you 18 or older?</DialogTitle>
+          <DialogTitle className="font-display text-4xl italic">Are you 18 or older?</DialogTitle>
           <DialogDescription>This department includes items intended for adults.</DialogDescription>
           <div className="flex gap-3 pt-2">
             <Button className="flex-1 rounded-none font-bold uppercase tracking-widest" onClick={() => { localStorage.setItem(KEY, "1"); setOk(true); }}>
