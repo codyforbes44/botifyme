@@ -6,12 +6,38 @@ import ShoppingBag from "./ShoppingBag";
 import Logo from "@/components/Logo";
 import { useCartStore } from "@/stores/cartStore";
 import { BRAND } from "@/lib/brand";
-import { DEPARTMENTS } from "@/lib/departments";
 
 const navItems = [
-  { name: "New Arrivals", href: "/category/new-in" },
-  { name: "Trending", href: "/category/trending-now" },
-  { name: "Shop All", href: "/category/shop" },
+  { name: "NEW!", href: "/category/new-in" },
+  { name: "BRAS", href: "/category/bras" },
+  { name: "PANTIES", href: "/category/panties" },
+  { name: "SLEEP", href: "/category/sleep" },
+  { name: "BEAUTY", href: "/category/beauty" },
+  { name: "LINGERIE", href: "/category/lingerie" },
+  { name: "CLOTHING", href: "/category/clothing" },
+  { name: "ACTIVEWEAR", href: "/category/activewear" },
+  { name: "SWIM", href: "/category/swim" },
+  { name: "ACCESSORIES", href: "/category/accessories" },
+  { name: "BIG FALL SALE", href: "/category/sale", accent: true },
+  { name: "GAME DAY", href: "/category/game-day" },
+];
+
+const newMenuColumns = [
+  {
+    title: "ALL NEW ARRIVALS",
+    links: [{ name: "All New Arrivals", href: "/category/new-in" }],
+  },
+  {
+    title: "NOW TRENDING",
+    links: [
+      { name: "The Halloween Edit", href: "/category/costumes" },
+      { name: "Bestsellers", href: "/category/shop" },
+    ],
+  },
+  {
+    title: "FEATURED",
+    links: [{ name: "The Gift Shop", href: "/category/jewelry" }],
+  },
 ];
 
 const Navigation = () => {
@@ -20,7 +46,7 @@ const Navigation = () => {
   const totalItems = useCartStore((s) => s.items.reduce((sum, i) => sum + i.quantity, 0));
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `text-sm font-medium tracking-widest uppercase transition-colors hover:text-primary ${isActive ? "text-primary" : ""}`;
+    `text-[11px] font-semibold uppercase transition-colors hover:text-primary ${isActive ? "text-primary" : ""}`;
 
   return (
     <>
@@ -29,12 +55,13 @@ const Navigation = () => {
         Free shipping over {BRAND.freeShippingThreshold} · 30-day returns
       </div>
 
-      <nav aria-label="Primary navigation" className="relative flex min-h-16 items-center justify-between px-4 md:px-8 py-3 border-b border-border bg-background/95">
-        <div className="flex items-center gap-2">
+      <nav aria-label="Primary navigation" className="relative border-b border-border bg-background/95">
+        <div className="flex min-h-16 items-center justify-between px-4 py-3 md:px-8">
+          <div className="flex items-center gap-2">
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden -ml-2"
+            className="xl:hidden -ml-2"
             onClick={() => setIsMobileMenuOpen((v) => !v)}
             aria-label="Toggle menu"
             aria-expanded={isMobileMenuOpen}
@@ -42,32 +69,9 @@ const Navigation = () => {
             {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </Button>
           <Logo />
-        </div>
-
-        <div className="hidden md:flex gap-8 items-center">
-          {navItems.map((item) => (
-            <NavLink key={item.href} to={item.href} className={linkClass}>
-              {item.name}
-            </NavLink>
-          ))}
-          <div className="relative group">
-            <NavLink to="/category/fashion" className={linkClass}>
-              <span className="inline-flex items-center gap-1">Fashion <ChevronDown size={14} /></span>
-            </NavLink>
-            <div className="absolute left-1/2 -translate-x-1/2 top-full pt-4 hidden group-hover:block group-focus-within:block z-50">
-              <div className="bg-surface border border-border p-4 grid grid-cols-2 gap-2 w-[min(520px,calc(100vw-2rem))]">
-                {DEPARTMENTS.map((d) => (
-                  <Link key={d.slug} to={`/category/${d.slug}`} className="flex items-center gap-3 p-2 hover:bg-secondary">
-                    <img src={d.image} alt="" loading="lazy" className="w-10 h-12 object-cover" />
-                    <span className="text-sm font-bold uppercase tracking-wider">{d.label}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
           </div>
-        </div>
 
-        <div className="flex items-center gap-1 md:gap-3">
+          <div className="flex items-center gap-1 md:gap-3">
           <Button
             variant="ghost"
             className="px-3"
@@ -76,32 +80,74 @@ const Navigation = () => {
           >
             <span aria-live="polite" className="text-xs uppercase font-bold tracking-wider">Bag ({totalItems})</span>
           </Button>
+          </div>
+        </div>
+
+        <div className="mx-auto hidden max-w-7xl items-center justify-between gap-3 px-8 pb-4 xl:flex">
+          {navItems.map((item) => item.href === "/category/new-in" ? (
+            <div key={item.href} className="group relative">
+              <NavLink to={item.href} className={linkClass}>
+                <span className="inline-flex items-center gap-1">{item.name}<ChevronDown size={13} /></span>
+              </NavLink>
+              <div className="invisible absolute left-0 top-full z-50 pt-4 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div className="grid w-[680px] grid-cols-3 gap-10 border border-border bg-surface p-8 shadow-xl">
+                  {newMenuColumns.map((column) => (
+                    <div key={column.title}>
+                      <p className="mb-4 border-b border-border pb-3 text-[10px] font-bold uppercase text-muted-foreground">{column.title}</p>
+                      <div className="space-y-3">
+                        {column.links.map((link) => (
+                          <Link key={link.href + link.name} to={link.href} className="block text-sm font-semibold hover:text-primary">{link.name}</Link>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <NavLink
+              key={item.href}
+              to={item.href}
+              className={(state) => `${linkClass(state)} ${item.accent ? "text-destructive hover:text-destructive/80" : ""}`}
+            >
+              {item.name}
+            </NavLink>
+          ))}
         </div>
 
         {isMobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 max-h-[calc(100vh-5rem)] overflow-y-auto bg-surface border-b border-border z-50 px-6 py-7 space-y-5">
-            {navItems.map((item) => (
+          <div className="xl:hidden absolute top-full left-0 right-0 max-h-[calc(100svh-5rem)] overflow-y-auto bg-surface border-b border-border z-50 px-6 py-7">
+            <details className="group border-b border-border pb-4" open>
+              <summary className="flex cursor-pointer list-none items-center justify-between font-display text-2xl uppercase">
+                New! <ChevronDown size={20} className="transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="mt-4 space-y-5 border-l border-primary pl-4">
+                {newMenuColumns.map((column) => (
+                  <div key={column.title}>
+                    <p className="mb-2 text-[10px] font-bold uppercase text-muted-foreground">{column.title}</p>
+                    <div className="space-y-2">
+                      {column.links.map((link) => (
+                        <Link key={link.href + link.name} to={link.href} onClick={() => setIsMobileMenuOpen(false)} className="block text-sm font-semibold hover:text-primary">
+                          {link.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </details>
+            <div className="divide-y divide-border">
+            {navItems.slice(1).map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block font-display text-2xl font-bold tracking-tighter uppercase hover:text-primary"
+                className={`block py-4 font-display text-2xl uppercase hover:text-primary ${item.accent ? "text-destructive" : ""}`}
               >
                 {item.name}
               </Link>
             ))}
-            <details className="group">
-              <summary className="font-display text-2xl font-bold tracking-tighter uppercase cursor-pointer list-none flex items-center gap-2">
-                Fashion <ChevronDown size={20} className="group-open:rotate-180 transition-transform" />
-              </summary>
-              <div className="pl-4 pt-3 space-y-3">
-                {DEPARTMENTS.map((d) => (
-                  <Link key={d.slug} to={`/category/${d.slug}`} onClick={() => setIsMobileMenuOpen(false)} className="block text-base uppercase tracking-wider hover:text-primary">
-                    {d.label}
-                  </Link>
-                ))}
-              </div>
-            </details>
+            </div>
           </div>
         )}
       </nav>

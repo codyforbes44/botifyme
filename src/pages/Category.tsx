@@ -44,7 +44,11 @@ const CategoryView = () => {
     return has("size", size) && has("color", color);
   });
 
-  const title = dept?.label ?? (categorySlug === "fashion" ? "Fashion" : category ? category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) : "All Products");
+  const title = dept?.label
+    ?? (categorySlug === "new-in" ? "New!"
+      : categorySlug === "sale" ? "Big Fall Sale"
+        : categorySlug === "fashion" ? "Fashion"
+          : category ? category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) : "All Products");
   usePageMeta({ description: "Shop the latest viral finds, hand-picked and quality-checked by Botify." });
 
   const chip = (val: string, active: boolean, onClick: () => void) => (
@@ -120,7 +124,7 @@ const CategoryView = () => {
   return dept?.adult ? <AgeGate>{content}</AgeGate> : content;
 };
 
-const KNOWN = new Set(["shop", "new-in", TRENDING_HANDLE, "fashion", ...DEPARTMENTS.map((d) => d.slug)]);
+const KNOWN = new Set(["shop", "new-in", "sale", TRENDING_HANDLE, "fashion", ...DEPARTMENTS.map((d) => d.slug)]);
 
 const Category = () => {
   const { category } = useParams();
