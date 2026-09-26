@@ -2,15 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Botify design system — dark, hyper-viral tech aesthetic */
+/* BOTIFY Night Market editorial system */
 
 @layer base {
   :root {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 100%;
+    --background: 0 0% 3%;
+    --foreground: 60 24% 96%;
 
-    --surface: 240 6% 4%;          /* zinc-950 */
-    --surface-raised: 240 6% 10%;  /* zinc-900 */
+    --surface: 0 0% 6%;
+    --surface-raised: 0 0% 10%;
 
     --status-bar: 82 85% 55%;
     --status-bar-foreground: 0 0% 0%;
@@ -23,14 +23,14 @@
     --primary-foreground: 0 0% 0%;
     --primary-hover: 0 0% 100%;
 
-    --highlight: 188 86% 53%;       /* cyan-400 #22d3ee */
+    --highlight: 16 100% 60%;       /* vivid orange #ff6b35 */
     --highlight-foreground: 0 0% 0%;
 
     --secondary: 240 6% 10%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 240 6% 10%;
-    --muted-foreground: 240 5% 65%;  /* zinc-400 */
+    --muted-foreground: 40 5% 64%;
 
     --accent: 240 6% 10%;
     --accent-foreground: 0 0% 100%;
@@ -50,7 +50,7 @@
 
     --radius: 0rem;
 
-    --gradient-hype: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--highlight)));
+    --gradient-hype: linear-gradient(90deg, hsl(var(--foreground)), hsl(var(--primary)));
 
     --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
@@ -73,10 +73,17 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased selection:bg-primary selection:text-primary-foreground;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5 {
     @apply font-display;
+    letter-spacing: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 3px;
   }
 }
 
@@ -89,5 +96,19 @@
   }
   .bg-hype {
     background-image: var(--gradient-hype);
+  }
+
+  .editorial-kicker {
+    @apply text-[11px] font-semibold uppercase text-primary;
+    letter-spacing: 0.18em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

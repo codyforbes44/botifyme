@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['DM Sans', 'sans-serif'],
-        display: ['Space Grotesk', 'sans-serif'],
+        sans: ['Work Sans', 'sans-serif'],
+        display: ['Instrument Serif', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",

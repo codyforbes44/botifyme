@@ -19,6 +19,6 @@
 - Product catalog, cart and checkout come from Shopify Storefront API (src/lib/shopify.ts, src/lib/products.ts, src/stores/cartStore.ts); old DB product tables are unused. Why: Shopify Payments/apps plan.
 - Listing template fields read from Shopify metafields custom.hook/benefits/specs/in_box; category = productType; "Trending Now" = collection handle trending-now. Why: same skeleton every listing.
 - AI product finder (HIDDEN — coming soon): /find shows a coming-soon state; all entry points removed. recommend-products edge fn exists but is uncalled (storefront token 401). Why: broken, hidden rather than fixed.
-- Brand identity lives in src/lib/brand.ts and the dark lime/cyan theme tokens in src/index.css; components use tokens only. Why: one place to rename/retheme the store.
+- Public UI uses centralized Night Market tokens, Instrument Serif/Work Sans, and square geometry. Why: one cohesive mobile-first editorial storefront.
 - Listing loop: Make POSTs scout JSON to edge function listing-intake (header x-intake-secret = LISTING_INTAKE_SECRET) which creates a Shopify DRAFT via Admin API; admins approve at /admin/listings via edge function listing-admin (has_role admin). Why: nothing goes live without owner approval.
 - Fashion departments (BeWicked) live in src/lib/departments.ts (slug → exact Shopify productType, adult/sized flags); menu, home, Category, AgeGate read from it. Why: one list drives all department UI.

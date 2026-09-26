@@ -16,8 +16,9 @@ const CategoryHeader = ({ category }: CategoryHeaderProps) => {
   const capitalizedCategory = category.charAt(0).toUpperCase() + category.slice(1);
   
   return (
-    <section className="w-full px-6 mb-8">
-        <div className="mb-6">
+    <section className="w-full border-b border-border px-4 py-12 md:px-8 md:py-20">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-8">
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
@@ -34,10 +35,12 @@ const CategoryHeader = ({ category }: CategoryHeaderProps) => {
         </div>
         
         <div>
-          <h1 className="text-3xl md:text-4xl font-light text-foreground">
+          <p className="editorial-kicker mb-3">BOTIFY edit</p>
+          <h1 className="text-5xl sm:text-7xl md:text-8xl italic leading-none text-foreground">
             {capitalizedCategory}
           </h1>
         </div>
+      </div>
     </section>
   );
 };

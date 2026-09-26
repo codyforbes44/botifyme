@@ -19,11 +19,11 @@ const ProductCarousel = ({ limit = 8, categorySlug, excludeId }: ProductCarousel
   if (items.length === 0) return null;
 
   return (
-    <section className="w-full mb-16 px-6">
+    <section className="w-full mb-16 px-4 md:px-8">
       <Carousel opts={{ align: "start", loop: false }} className="w-full">
         <CarouselContent>
           {items.map((p) => (
-            <CarouselItem key={p.id} className="basis-1/2 md:basis-1/3 lg:basis-1/4 pr-2 md:pr-4">
+            <CarouselItem key={p.id} className="basis-[82%] min-[420px]:basis-1/2 md:basis-1/3 lg:basis-1/4 pr-px">
               <ProductCard product={p} />
             </CarouselItem>
           ))}

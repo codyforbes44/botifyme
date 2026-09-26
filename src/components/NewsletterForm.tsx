@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 
 const emailSchema = z.string().trim().email().max(255);
 
@@ -33,7 +34,7 @@ const NewsletterForm = () => {
         placeholder="Your email"
         className="bg-surface-raised border-none px-4 py-3 text-sm outline-none focus:ring-1 focus:ring-primary w-full placeholder:text-muted-foreground"
       />
-      <button className="bg-primary text-primary-foreground px-6 font-bold text-xs uppercase hover:bg-foreground transition-colors">Join</button>
+      <Button type="submit" className="h-auto px-6">Join</Button>
     </form>
   );
 };

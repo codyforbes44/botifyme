@@ -9,8 +9,8 @@ const ProductCard = ({ product }: { product: Product }) => {
   const badge = onSale ? "Sale" : product.is_new ? "New" : product.tags?.includes("viral") ? "Viral" : null;
 
   return (
-    <Link to={`/product/${product.handle}`} className="group block bg-background p-6 md:p-8 hover:bg-surface-raised/50 transition-colors h-full">
-      <div className="aspect-square bg-surface-raised mb-6 md:mb-8 relative overflow-hidden">
+    <Link to={`/product/${product.handle}`} className="group block bg-background p-3 sm:p-4 md:p-5 hover:bg-surface transition-colors h-full">
+      <div className="aspect-square bg-surface-raised mb-4 relative overflow-hidden">
         {primary ? (
           <>
             <img
@@ -32,7 +32,7 @@ const ProductCard = ({ product }: { product: Product }) => {
         )}
         {badge && (
           <span
-            className={`absolute top-4 left-4 px-3 py-1 text-[10px] font-black uppercase tracking-widest z-10 ${
+            className={`absolute top-3 left-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider z-10 ${
               badge === "Sale" ? "bg-foreground text-background" : badge === "New" ? "bg-highlight text-highlight-foreground" : "bg-primary text-primary-foreground"
             }`}
           >
@@ -43,15 +43,15 @@ const ProductCard = ({ product }: { product: Product }) => {
       </div>
       <div className="flex justify-between items-start gap-4">
         <div className="min-w-0">
-          <h3 className="text-lg md:text-xl font-bold tracking-tight mb-1 group-hover:text-primary transition-colors">{product.name}</h3>
+          <h3 className="font-sans text-sm md:text-base font-semibold leading-snug mb-1 group-hover:text-primary transition-colors">{product.name}</h3>
           {product.productType && (
             <p className="text-muted-foreground text-xs uppercase tracking-widest">{product.productType}</p>
           )}
         </div>
         <div className="text-right whitespace-nowrap">
-          <p className="text-xl font-light">{formatPrice(product.price)}</p>
+          <p className="text-sm md:text-base font-semibold">{formatPrice(product.price)}</p>
           {onSale && (
-            <p className="text-xs text-muted-foreground line-through">{formatPrice(product.compareAtPrice!)}</p>
+            <p className="text-xs text-muted-foreground line-through">{formatPrice(product.compareAtPrice)}</p>
           )}
         </div>
       </div>

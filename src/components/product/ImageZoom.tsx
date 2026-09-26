@@ -43,7 +43,7 @@ const ImageZoom = ({ images, initialIndex, isOpen, onClose }: ImageZoomProps) =>
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 bg-background/95 animate-fade-in">
       {/* Backdrop */}
       <div 
         className="absolute inset-0" 
@@ -68,7 +68,7 @@ const ImageZoom = ({ images, initialIndex, isOpen, onClose }: ImageZoomProps) =>
               <img
                 src={image}
                 alt={`Product view ${index + 1}`}
-                className="w-full max-w-none object-cover animate-scale-in"
+                className="max-h-screen w-auto max-w-full object-contain animate-scale-in"
               />
             </div>
           ))}

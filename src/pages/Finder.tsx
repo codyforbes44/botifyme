@@ -12,9 +12,9 @@ const Finder = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="flex flex-col items-center justify-center text-center px-6 py-32">
-        <p className="text-xs font-bold tracking-[0.3em] uppercase text-primary mb-4">Coming soon</p>
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">AI Finder</h1>
+      <main id="main-content" className="flex min-h-[65svh] flex-col items-center justify-center text-center px-4 py-24">
+        <p className="editorial-kicker mb-4">Coming soon</p>
+        <h1 className="text-6xl md:text-8xl italic leading-none mb-6">AI Finder</h1>
         <p className="max-w-md text-muted-foreground font-light mb-10">
           Our AI product finder is coming soon. In the meantime, browse the latest drops.
         </p>
