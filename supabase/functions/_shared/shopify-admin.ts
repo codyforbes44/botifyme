@@ -23,8 +23,8 @@ const SF_URL = `https://${SHOP_DOMAIN}/api/2025-07/graphql.json`;
 
 // deno-lint-ignore no-explicit-any
 export async function storefrontGql<T = any>(query: string, variables: Record<string, unknown> = {}): Promise<T> {
-  const token = Deno.env.get("SHOPIFY_STOREFRONT_ACCESS_TOKEN");
-  if (!token) throw new Error("SHOPIFY_STOREFRONT_ACCESS_TOKEN is not configured");
+  // Public, read-only storefront token (same one the shop pages use).
+  const token = "09a72e922c5a2f7e6e6527f4d4d52c70";
   const res = await fetch(SF_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": token },
