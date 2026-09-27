@@ -41,7 +41,7 @@ export interface Product {
 
 export type SortOption = "featured" | "price-low" | "price-high" | "newest" | "name";
 
-const PRODUCT_FIELDS = `
+export const PRODUCT_FIELDS = `
   id title handle description descriptionHtml productType tags
   seo { title description }
   priceRange { minVariantPrice { amount currencyCode } }
@@ -74,7 +74,7 @@ function lines(v?: string | null): string[] {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function mapProduct(n: any): Product {
+export function mapProduct(n: any): Product {
   const meta: Record<string, string> = {};
   (n.metafields ?? []).forEach((m: { key: string; value: string } | null) => {
     if (m) meta[m.key] = m.value;
