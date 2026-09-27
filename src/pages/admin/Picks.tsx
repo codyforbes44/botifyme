@@ -31,7 +31,7 @@ const PickCard = ({ p, refresh }: { p: any; refresh: () => void }) => {
           <p className="text-xs text-muted-foreground">From {p.source} · observed {when(p.submitted_at)} · owner {p.owner ?? "—"}</p>
           {p.evidence_urls?.length > 0 && <div className="flex flex-wrap gap-2 text-xs">{p.evidence_urls.map((u: string, i: number) => <a key={i} href={u} target="_blank" rel="noreferrer" className="text-highlight underline">Evidence {i + 1}</a>)}</div>}
           <p className="text-xs">GB: <Pill v={p.gb_decision ?? "pending"} /> {p.gb_decided_at && <span className="text-muted-foreground">{ago(p.gb_decided_at)}</span>}</p>
-          {p.flags?.length > 0 && <div className="flex flex-wrap gap-1">{p.flags.map((f: string) => <Pill key={f} v="fail" className="normal-case">{/* label */}</Pill>)}<span className="text-xs text-destructive">Failed: {p.flags.join(", ")}</span></div>}
+          {p.flags?.length > 0 && <p className="text-xs text-destructive">Failed checks: {p.flags.join(", ")}</p>}
           {p.duplicate_result && <p className="text-xs text-muted-foreground">Duplicate check {ago(p.duplicate_result.checked_at)}: {p.duplicate_result.matches.length ? p.duplicate_result.matches.map((m: any) => m.title).join("; ") : "no match in Shopify"}</p>}
         </div>
       </div>

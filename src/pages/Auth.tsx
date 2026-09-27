@@ -14,7 +14,7 @@ const Auth = () => {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => data.session && nav("/admin/listings"));
+    supabase.auth.getSession().then(({ data }) => data.session && nav("/admin"));
   }, [nav]);
 
   const submit = async (e: React.FormEvent) => {
@@ -28,7 +28,7 @@ const Auth = () => {
     setBusy(false);
     if (error) return setMsg(error.message);
     if (mode === "up") return setMsg("Check your inbox to confirm your email, then sign in.");
-    nav("/admin/listings");
+    nav("/admin");
   };
 
   return (
