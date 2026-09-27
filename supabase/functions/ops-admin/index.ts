@@ -81,7 +81,6 @@ Deno.serve(async (req) => {
           if (!(out.added_24h as { ok: boolean }).ok) out.added_24h = { ok: true, value: sf.filter((p) => p.createdAt > since(1)).length, via: "storefront" };
           if (!(out.stock as { ok: boolean }).ok) out.stock = { ok: true, value: { out: trackedTotals.filter((t) => t <= 0).length, low: trackedTotals.filter((t) => t > 0 && t <= 5).length, tracked: tracked.length }, via: "storefront" };
           if (!(out.recent_products as { ok: boolean }).ok) out.recent_products = { ok: true, value: sf.filter((p) => p.createdAt > since(30)).map((p) => ({ createdAt: p.createdAt, tags: p.tags })), via: "storefront" };
-          void totals;
           out.via = "storefront";
         } catch { /* storefront fallback unavailable — leave reasons in place */ }
       }
