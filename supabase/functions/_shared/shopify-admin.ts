@@ -18,6 +18,42 @@ export async function adminGql<T = any>(query: string, variables: Record<string,
   return data.data as T;
 }
 
+// Storefront API fallback — works without the Admin token (public catalog data only).
+const SF_URL = `https://${SHOP_DOMAIN}/api/2025-07/graphql.json`;
+
+// deno-lint-ignore no-explicit-any
+export async function storefrontGql<T = any>(query: string, variables: Record<string, unknown> = {}): Promise<T> {
+  const token = Deno.env.get("SHOPIFY_STOREFRONT_ACCESS_TOKEN");
+  if (!token) throw new Error("SHOPIFY_STOREFRONT_ACCESS_TOKEN is not configured");
+  const res = await fetch(SF_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": token },
+    body: JSON.stringify({ query, variables }),
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`Shopify Storefront ${res.status}: ${text.slice(0, 300)}`);
+  const data = JSON.parse(text);
+  if (data.errors) throw new Error(`Shopify Storefront error: ${JSON.stringify(data.errors).slice(0, 300)}`);
+  return data.data as T;
+}
+
+export interface SfProduct { createdAt: string; tags: string[]; variants: { nodes: { quantityAvailable: number | null }[] } }
+
+export async function storefrontProducts(maxPages = 10): Promise<SfProduct[]> {
+  const out: SfProduct[] = [];
+  let cursor: string | null = null;
+  for (let i = 0; i < maxPages; i++) {
+    const d = await storefrontGql(
+      `query($c:String){ products(first:250, after:$c){ nodes{ createdAt tags variants(first:100){ nodes{ quantityAvailable } } } pageInfo{ hasNextPage endCursor } } }`,
+      { c: cursor },
+    );
+    out.push(...d.products.nodes);
+    if (!d.products.pageInfo.hasNextPage) break;
+    cursor = d.products.pageInfo.endCursor;
+  }
+  return out;
+}
+
 export const TRENDING_HANDLE = "trending-now";
 
 export async function ensureTrendingCollection(): Promise<string> {
