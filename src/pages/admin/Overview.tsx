@@ -54,7 +54,7 @@ const Overview = () => {
 
   return (
     <>
-      <PageTitle title="Overview" sub={d?.fetched_at ? `Shopify data fetched ${ago(d.fetched_at)}` : "Loading live data…"} />
+      <PageTitle title="Overview" sub={d?.fetched_at ? `Shopify data fetched ${ago(d.fetched_at)}${d.via === "storefront" ? " · via storefront (admin token offline)" : ""}` : "Loading live data…"} />
       <div className="mb-6 grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
         {strip.map(([l, s, to]) => (
           <Link key={l} to={to!} className="border border-border bg-surface p-3 hover:border-primary"><p className="text-xs text-muted-foreground">{l}</p><Pill v={s} className="mt-1.5" /></Link>

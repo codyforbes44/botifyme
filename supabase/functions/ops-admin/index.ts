@@ -75,7 +75,6 @@ Deno.serve(async (req) => {
       if (!adminOk) {
         try {
           const sf = await storefrontProducts();
-          const totals = sf.map((p) => p.variants.nodes.reduce((s, v) => s + (v.quantityAvailable ?? 0), 0));
           const tracked = sf.filter((p) => p.variants.nodes.some((v) => v.quantityAvailable !== null));
           const trackedTotals = tracked.map((p) => p.variants.nodes.reduce((s, v) => s + (v.quantityAvailable ?? 0), 0));
           if (!(out.active_products as { ok: boolean }).ok) out.active_products = { ok: true, value: sf.length, via: "storefront" };
