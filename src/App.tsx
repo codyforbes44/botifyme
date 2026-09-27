@@ -52,7 +52,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/category/:category" element={<Category />} />
           <Route path="/product/:handle" element={<ProductDetail />} />
-          <Route path="/checkout" element={<Navigate to="/category/shop" replace />} />
+          <Route path="/thank-you" element={<ThankYou />} />
           <Route path="/about" element={<About />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
