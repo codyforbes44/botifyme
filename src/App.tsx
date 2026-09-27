@@ -20,6 +20,14 @@ import Auth from "./pages/Auth";
 import Grok from "./pages/Grok";
 import AdminListings from "./pages/AdminListings";
 import AdminProducts from "./pages/AdminProducts";
+import AdminLayout from "./components/admin/AdminLayout";
+import Overview from "./pages/admin/Overview";
+import Picks from "./pages/admin/Picks";
+import Catalog from "./pages/admin/Catalog";
+import Runs from "./pages/admin/Runs";
+import { Suppliers, Agents } from "./pages/admin/Suppliers";
+import { Alerts, Activity } from "./pages/admin/Alerts";
+import { Policies, Settings } from "./pages/admin/Policies";
 import { useCartSync } from "./hooks/useCartSync";
 
 const queryClient = new QueryClient();
@@ -57,6 +65,18 @@ const App = () => (
           <Route path="/grok" element={<Grok />} />
           <Route path="/admin/listings" element={<AdminListings />} />
           <Route path="/admin/products" element={<AdminProducts />} />
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<Overview />} />
+            <Route path="picks" element={<Picks />} />
+            <Route path="catalog" element={<Catalog />} />
+            <Route path="runs" element={<Runs />} />
+            <Route path="suppliers" element={<Suppliers />} />
+            <Route path="agents" element={<Agents />} />
+            <Route path="alerts" element={<Alerts />} />
+            <Route path="activity" element={<Activity />} />
+            <Route path="policies" element={<Policies />} />
+            <Route path="settings" element={<Settings />} />
+          </Route>
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
