@@ -42,7 +42,7 @@ export const Suppliers = () => {
                   <div className="mt-3 border-t border-border pt-3 text-sm">
                     <p>Listed via dashboard: {done.length} · failed: {failed.length} · duplicate rejections: {dupRejects}</p>
                     <p className="text-xs text-muted-foreground">Last successful: {done[0] ? when(done[0].completed_at) : "—"}</p>
-                    {reasons.length > 0 && <ul className="mt-1 text-xs text-muted-foreground">{reasons.map(([r, n]) => <li key={r}>{n}× {r}</li>)}</ul>}
+                    {reasons.length > 0 && <ul className="mt-1 text-xs text-muted-foreground">{reasons.map(([r, n]) => <li key={r}>{String(n)}× {r}</li>)}</ul>}
                     <p className="mt-1 text-xs text-muted-foreground">History: manual CJ listing has been slow and sometimes needs type/tag fixes in Shopify.</p>
                   </div>
                 )}
