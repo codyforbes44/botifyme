@@ -11,3 +11,9 @@ verify_jwt = false
 
 [functions.grok-slack-token]
 verify_jwt = false
+
+[functions.ops-intake]
+verify_jwt = false
+
+[functions.ops-admin]
+verify_jwt = false
