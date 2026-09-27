@@ -8,6 +8,13 @@
       "when": 1790352664646,
       "tag": "0000_create_ecommerce_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790473695032,
+      "tag": "0001_ops_command_center",
+      "breakpoints": true
     }
   ]
 }
