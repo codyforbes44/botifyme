@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Logo from "@/components/Logo";
@@ -31,6 +32,18 @@ const Auth = () => {
     nav("/admin");
   };
 
+  const google = async () => {
+    setBusy(true);
+    setMsg(null);
+    const result = await lovable.auth.signInWithOAuth("google", {
+      redirect_uri: window.location.origin,
+    });
+    setBusy(false);
+    if (result.error) return setMsg(result.error.message ?? "Google sign-in failed");
+    if (result.redirected) return;
+    nav("/admin");
+  };
+
   return (
     <main className="min-h-screen bg-background flex items-center justify-center px-6">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 border border-border bg-surface p-8">
@@ -40,6 +53,12 @@ const Auth = () => {
         <Input type="password" required minLength={8} placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
         {msg && <p className="text-sm text-muted-foreground">{msg}</p>}
         <Button type="submit" className="w-full" disabled={busy}>{busy ? "…" : mode === "in" ? "Sign in" : "Sign up"}</Button>
+        <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-muted-foreground">
+          <span className="h-px flex-1 bg-border" />or<span className="h-px flex-1 bg-border" />
+        </div>
+        <Button type="button" variant="outline" className="w-full" disabled={busy} onClick={google}>
+          Continue with Google
+        </Button>
         <button type="button" className="text-sm text-muted-foreground underline" onClick={() => setMode(mode === "in" ? "up" : "in")}>
           {mode === "in" ? "Need an account? Sign up" : "Have an account? Sign in"}
         </button>
