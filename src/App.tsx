@@ -14,7 +14,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import RefundPolicy from "./pages/RefundPolicy";
 import ShippingPolicy from "./pages/ShippingPolicy";
-import Contact from "./pages/Contact";
+import ThankYou from "./pages/ThankYou";
 import Finder from "./pages/Finder";
 import Auth from "./pages/Auth";
 import Grok from "./pages/Grok";
