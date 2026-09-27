@@ -16,6 +16,8 @@ import RefundPolicy from "./pages/RefundPolicy";
 import ShippingPolicy from "./pages/ShippingPolicy";
 import Contact from "./pages/Contact";
 import ThankYou from "./pages/ThankYou";
+import Search from "./pages/Search";
+import Collection from "./pages/Collection";
 import Finder from "./pages/Finder";
 import Auth from "./pages/Auth";
 import Grok from "./pages/Grok";
@@ -54,6 +56,8 @@ const App = () => (
           <Route path="/category/:category" element={<Category />} />
           <Route path="/product/:handle" element={<ProductDetail />} />
           <Route path="/thank-you" element={<ThankYou />} />
+          <Route path="/search" element={<Search />} />
+          <Route path="/collections/:handle" element={<Collection />} />
           <Route path="/about" element={<About />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
