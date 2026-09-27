@@ -32,6 +32,18 @@ const Auth = () => {
     nav("/admin");
   };
 
+  const google = async () => {
+    setBusy(true);
+    setMsg(null);
+    const result = await lovable.auth.signInWithOAuth("google", {
+      redirect_uri: window.location.origin,
+    });
+    setBusy(false);
+    if (result.error) return setMsg(result.error.message ?? "Google sign-in failed");
+    if (result.redirected) return;
+    nav("/admin");
+  };
+
   return (
     <main className="min-h-screen bg-background flex items-center justify-center px-6">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 border border-border bg-surface p-8">
