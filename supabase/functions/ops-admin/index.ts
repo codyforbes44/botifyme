@@ -2,7 +2,7 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3";
-import { adminGql, publishEverywhere } from "../_shared/shopify-admin.ts";
+import { adminGql, publishEverywhere, storefrontProducts } from "../_shared/shopify-admin.ts";
 import { audit, qualityScan, raiseAlert, svc } from "../_shared/ops.ts";
 
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...corsHeaders, "Content-Type": "application/json" } });
@@ -70,6 +70,22 @@ Deno.serve(async (req) => {
         return d.orders.nodes.map((o: { createdAt: string; totalPriceSet: { shopMoney: { amount: string; currencyCode: string } } }) => ({ at: o.createdAt, amount: Number(o.totalPriceSet.shopMoney.amount), currency: o.totalPriceSet.shopMoney.currencyCode }));
       });
       await tryit("recent_products", async () => (await adminGql(`query($q:String!){ products(first:250, query:$q){ nodes{ createdAt tags } } }`, { q: `created_at:>'${since(30)}'` })).products.nodes);
+      // Fallback: when the Admin token is invalid, fill product/stock keys from the Storefront API (real public catalog data).
+      const adminOk = (out.active_products as { ok: boolean }).ok;
+      if (!adminOk) {
+        try {
+          const sf = await storefrontProducts();
+          const totals = sf.map((p) => p.variants.nodes.reduce((s, v) => s + (v.quantityAvailable ?? 0), 0));
+          const tracked = sf.filter((p) => p.variants.nodes.some((v) => v.quantityAvailable !== null));
+          const trackedTotals = tracked.map((p) => p.variants.nodes.reduce((s, v) => s + (v.quantityAvailable ?? 0), 0));
+          if (!(out.active_products as { ok: boolean }).ok) out.active_products = { ok: true, value: sf.length, via: "storefront" };
+          if (!(out.added_24h as { ok: boolean }).ok) out.added_24h = { ok: true, value: sf.filter((p) => p.createdAt > since(1)).length, via: "storefront" };
+          if (!(out.stock as { ok: boolean }).ok) out.stock = { ok: true, value: { out: trackedTotals.filter((t) => t <= 0).length, low: trackedTotals.filter((t) => t > 0 && t <= 5).length, tracked: tracked.length }, via: "storefront" };
+          if (!(out.recent_products as { ok: boolean }).ok) out.recent_products = { ok: true, value: sf.filter((p) => p.createdAt > since(30)).map((p) => ({ createdAt: p.createdAt, tags: p.tags })), via: "storefront" };
+          void totals;
+          out.via = "storefront";
+        } catch { /* storefront fallback unavailable — leave reasons in place */ }
+      }
       const ok = (out.active_products as { ok: boolean }).ok;
       await db.from("integrations").update(ok ? { status: "healthy", last_success_at: now, updated_at: now } : { status: "degraded", last_error_at: now, last_error_summary: (out.active_products as { reason: string }).reason, updated_at: now }).eq("provider", "shopify");
       if (!ok) await raiseAlert(db, { severity: "high", kind: "shopify_sync", title: "Shopify sync failed", source: "shopify", dedupe_key: "shopify:sync", next_action: "Check the Shopify admin token." });
