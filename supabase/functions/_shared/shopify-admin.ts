@@ -4,8 +4,10 @@ const ADMIN_URL = `https://${SHOP_DOMAIN}/admin/api/2025-07/graphql.json`;
 
 // deno-lint-ignore no-explicit-any
 export async function adminGql<T = any>(query: string, variables: Record<string, unknown> = {}): Promise<T> {
-  const token = Deno.env.get("SHOPIFY_ACCESS_TOKEN");
-  if (!token) throw new Error("SHOPIFY_ACCESS_TOKEN is not configured");
+  // Prefer the owner-issued Admin API token (SHOPIFY_ADMIN_API_TOKEN); fall back to the
+  // connector-managed SHOPIFY_ACCESS_TOKEN.
+  const token = Deno.env.get("SHOPIFY_ADMIN_API_TOKEN") ?? Deno.env.get("SHOPIFY_ACCESS_TOKEN");
+  if (!token) throw new Error("SHOPIFY_ADMIN_API_TOKEN / SHOPIFY_ACCESS_TOKEN is not configured");
   const res = await fetch(ADMIN_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Shopify-Access-Token": token },
