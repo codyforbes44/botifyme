@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://botifyme.lovable.app/sitemap.xml
+Sitemap: https://botify.life/sitemap.xml

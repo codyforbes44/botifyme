@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { usePageMeta } from "@/lib/usePageMeta";
 import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
@@ -17,9 +17,12 @@ const Search = () => {
     enabled: q.length > 0,
   });
 
-  useEffect(() => {
-    document.title = (q ? `Search: ${q}` : "Search") + " — " + BRAND.name;
-  }, [q]);
+  usePageMeta({
+    title: (q ? `Search: ${q}` : "Search") + " — " + BRAND.name,
+    description: q
+      ? `Botify search results for "${q}" — trending, hand-picked products.`
+      : "Search Botify's hand-picked trending products by name or keyword.",
+  });
 
   return (
     <div className="min-h-screen bg-background">

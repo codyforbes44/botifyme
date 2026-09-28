@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { usePageMeta } from "@/lib/usePageMeta";
 import { useParams, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import Header from "../components/header/Header";
@@ -13,15 +13,6 @@ import {
   Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 
-function setMeta(name: string, content: string) {
-  let el = document.querySelector(`meta[name="${name}"]`) as HTMLMetaElement | null;
-  if (!el) {
-    el = document.createElement("meta");
-    el.name = name;
-    document.head.appendChild(el);
-  }
-  el.content = content;
-}
 
 const ProductDetail = () => {
   const { handle } = useParams();
@@ -32,11 +23,28 @@ const ProductDetail = () => {
     enabled: !!handle,
   });
 
-  useEffect(() => {
-    if (!product) return;
-    document.title = product.seo.title || `${product.name} | BOTIFY`;
-    setMeta("description", product.seo.description || product.description.slice(0, 155));
-  }, [product]);
+  usePageMeta(product ? {
+    title: product.seo.title || `${product.name} | BOTIFY`,
+    description: product.seo.description || product.description.slice(0, 155),
+    image: product.images[0]?.url,
+    type: "product",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.name,
+      image: product.images.map((i) => i.url),
+      description: product.description,
+      sku: product.variants[0]?.sku || undefined,
+      offers: {
+        "@type": "Offer",
+        url: `https://botify.life/product/${product.handle}`,
+        price: product.price.amount,
+        priceCurrency: product.price.currencyCode,
+        availability: product.variants.some((v) => v.availableForSale)
+          ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      },
+    },
+  } : {});
 
   if (isLoading) {
     return (
