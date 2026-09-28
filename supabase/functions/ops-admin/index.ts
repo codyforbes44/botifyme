@@ -2,7 +2,7 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3";
-import { adminGql, publishEverywhere, storefrontProducts } from "../_shared/shopify-admin.ts";
+import { adminGql, publishEverywhere, storefrontGql, storefrontProducts } from "../_shared/shopify-admin.ts";
 import { audit, qualityScan, raiseAlert, svc } from "../_shared/ops.ts";
 
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...corsHeaders, "Content-Type": "application/json" } });
