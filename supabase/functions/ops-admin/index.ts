@@ -96,14 +96,44 @@ Deno.serve(async (req) => {
       return json({ ok: true });
     }
     if (b.action === "catalog") {
-      const d = await adminGql(`{ products(first:250, sortKey:CREATED_AT, reverse:true){ nodes{
-        id title handle status productType tags createdAt totalInventory tracksInventory
-        featuredMedia{ preview{ image{ url } } }
-        priceRangeV2{ minVariantPrice{ amount currencyCode } maxVariantPrice{ amount } }
-        variants(first:30){ nodes{ id title sku price inventoryQuantity } }
-        resourcePublicationsV2(first:10){ nodes{ isPublished publication{ name } } }
-      } } }`);
-      return json({ products: d.products.nodes, fetched_at: now, admin_base: "https://admin.shopify.com/store/shopbotify/products/" });
+      const admin_base = "https://admin.shopify.com/store/shopbotify/products/";
+      try {
+        const d = await adminGql(`{ products(first:250, sortKey:CREATED_AT, reverse:true){ nodes{
+          id title handle status productType tags createdAt totalInventory tracksInventory
+          featuredMedia{ preview{ image{ url } } }
+          priceRangeV2{ minVariantPrice{ amount currencyCode } maxVariantPrice{ amount } }
+          variants(first:30){ nodes{ id title sku price inventoryQuantity } }
+          resourcePublicationsV2(first:10){ nodes{ isPublished publication{ name } } }
+        } } }`);
+        return json({ products: d.products.nodes, fetched_at: now, admin_base });
+      } catch {
+        // Fallback: mirror exactly what the public storefront shows (published products, live availability).
+        const products: unknown[] = [];
+        let c: string | null = null;
+        for (let i = 0; i < 10; i++) {
+          const d = await storefrontGql(`query($c:String){ products(first:250, after:$c, sortKey:CREATED_AT, reverse:true){ nodes{
+            id title handle productType tags createdAt featuredImage{ url }
+            priceRange{ minVariantPrice{ amount currencyCode } maxVariantPrice{ amount } }
+            variants(first:30){ nodes{ id title sku price{ amount } quantityAvailable availableForSale } }
+          } pageInfo{ hasNextPage endCursor } } }`, { c });
+          for (const p of d.products.nodes) {
+            const vs = p.variants.nodes;
+            const tracked = vs.some((v: { quantityAvailable: number | null }) => v.quantityAvailable !== null);
+            products.push({
+              id: p.id, title: p.title, handle: p.handle, status: "ACTIVE", productType: p.productType, tags: p.tags, createdAt: p.createdAt,
+              tracksInventory: tracked,
+              totalInventory: tracked ? vs.reduce((s: number, v: { quantityAvailable: number | null }) => s + (v.quantityAvailable ?? 0), 0) : null,
+              featuredMedia: p.featuredImage ? { preview: { image: { url: p.featuredImage.url } } } : null,
+              priceRangeV2: p.priceRange,
+              variants: { nodes: vs.map((v: { id: string; title: string; sku: string | null; price: { amount: string }; quantityAvailable: number | null; availableForSale: boolean }) => ({ id: v.id, title: v.title, sku: v.sku, price: v.price.amount, inventoryQuantity: v.quantityAvailable ?? (v.availableForSale ? null : 0) })) },
+              resourcePublicationsV2: { nodes: [{ isPublished: true, publication: { name: "Online Store" } }] },
+            });
+          }
+          if (!d.products.pageInfo.hasNextPage) break;
+          c = d.products.pageInfo.endCursor;
+        }
+        return json({ products, fetched_at: now, admin_base, via: "storefront" });
+      }
     }
     if (b.action === "pick_update") {
       const { data: before } = await db.from("trend_picks").select("*").eq("id", b.id).single();
