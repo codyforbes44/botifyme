@@ -49,8 +49,8 @@ const Auth = () => {
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 border border-border bg-surface p-8">
         <Logo />
         <h1 className="font-display text-2xl font-bold">{mode === "in" ? "Sign in" : "Create account"}</h1>
-        <Input type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-        <Input type="password" required minLength={8} placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <Input type="email" aria-label="Email" autoComplete="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Input type="password" aria-label="Password" autoComplete="current-password" required minLength={8} placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
         {msg && <p className="text-sm text-muted-foreground">{msg}</p>}
         <Button type="submit" className="w-full" disabled={busy}>{busy ? "…" : mode === "in" ? "Sign in" : "Sign up"}</Button>
         <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-muted-foreground">

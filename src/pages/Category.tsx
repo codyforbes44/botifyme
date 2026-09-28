@@ -49,7 +49,10 @@ const CategoryView = () => {
       : categorySlug === "sale" ? "Big Fall Sale"
         : categorySlug === "fashion" ? "Fashion"
           : category ? category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) : "All Products");
-  usePageMeta({ description: "Shop the latest viral finds, hand-picked and quality-checked by Botify." });
+  usePageMeta({
+    title: `${title} — Shop ${title} | BOTIFY`,
+    description: `Shop ${title.toLowerCase()} at Botify: trending, hand-picked finds, quality-checked and shipped to your door.`,
+  });
 
   const chip = (val: string, active: boolean, onClick: () => void) => (
     <Button key={val} variant="outline" size="sm" aria-pressed={active} onClick={onClick} className={`${active ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-foreground"}`}>
