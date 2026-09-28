@@ -1,8 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CheckCircle2, Mail, Package, Truck, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/stores/cartStore";
+import { supabase } from "@/integrations/supabase/client";
 
 const steps = [
   {
@@ -26,10 +27,55 @@ const ThankYou = () => {
   const [searchParams] = useSearchParams();
   const orderParam = searchParams.get("order");
   const clearCart = useCartStore((s) => s.clearCart);
+  const [lookedUpOrder, setLookedUpOrder] = useState<string | null>(null);
+  const [lookupDone, setLookupDone] = useState(false);
+  const attempts = useRef(0);
 
   useEffect(() => {
+    // Capture the cart id before clearing — it lets us find the real order number.
+    const cartId = useCartStore.getState().cartId;
     clearCart();
-  }, [clearCart]);
+
+    if (orderParam || !cartId) {
+      setLookupDone(true);
+      return;
+    }
+
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout>;
+
+    const poll = async () => {
+      attempts.current += 1;
+      try {
+        const { data, error } = await supabase.functions.invoke("order-lookup", {
+          body: { cartToken: cartId },
+        });
+        if (!cancelled && !error && data?.order) {
+          setLookedUpOrder(String(data.order));
+          setLookupDone(true);
+          return;
+        }
+      } catch {
+        // retry below
+      }
+      if (cancelled) return;
+      if (attempts.current < 10) {
+        timer = setTimeout(poll, 3000);
+      } else {
+        setLookupDone(true);
+      }
+    };
+
+    // Give Shopify a moment to create the order after checkout redirect.
+    timer = setTimeout(poll, 2000);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [orderParam, clearCart]);
+
+  const orderNumber = orderParam ?? lookedUpOrder;
+  const confirming = !orderParam && !lookedUpOrder && !lookupDone;
 
   return (
     <main id="main-content" className="min-h-screen bg-background">
@@ -38,15 +84,16 @@ const ThankYou = () => {
 
         <p className="editorial-kicker mb-3">Order confirmed</p>
         <h1 className="font-display text-4xl italic text-foreground sm:text-5xl">
-          {orderParam ? `Order #${orderParam}` : "Thank you"}
+          {orderNumber ? `Order #${orderNumber}` : "Thank you"}
         </h1>
         <p className="mt-3 font-display text-2xl italic text-foreground sm:text-3xl">
           Your order was received
         </p>
 
         <p className="mt-6 max-w-md text-sm font-light leading-relaxed text-muted-foreground">
-          Thank you for shopping with Botify. A confirmation email is on its way to you
-          with your order summary.
+          {confirming
+            ? "Confirming your order number with our store…"
+            : "Thank you for shopping with Botify. A confirmation email is on its way to you with your order summary."}
         </p>
 
         <section aria-label="What happens next" className="mt-12 w-full text-left">
